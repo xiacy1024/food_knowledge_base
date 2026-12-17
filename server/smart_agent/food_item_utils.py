@@ -12,6 +12,8 @@ def extract_food_item_knowledge_info(text_list):
     class FoodItemKnowledgeOutput(BaseModel):
         ingredient_feature: str = Field(description = "食材特征描述")
         quantity: str = Field(description = "食材数量")
+        category: str = Field(description = "食材类别")
+        type: str = Field(description = "食材类型")
         description: str = Field(description = "原料信息描述")
         recommended_recipe: str = Field(description = "推荐做法")
 

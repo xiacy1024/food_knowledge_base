@@ -2,6 +2,10 @@
 MAX_UPLOAD_SIZE = 10 * 1024 * 1024
 
 import os
+import cv2
+import numpy as np
+from rapidocr_onnxruntime import RapidOCR
+engine = RapidOCR()
 
 def parse_file(f):
     if not f:
@@ -32,7 +36,19 @@ def parse_file(f):
             text = "\n".join(page.get_text() for page in pdf)
 
     elif ext in [".jpg", ".jpeg", ".png"]:
-        pass
+        f.stream.seek(0)
+        img = cv2.imdecode(np.frombuffer(f.stream.read(), np.uint8), cv2.IMREAD_COLOR)
+        out, _ = engine(img)
+        if not out:
+            return "图片解析失败", ""
+        lines = []
+        for box, text, score in out:
+            pts = np.asarray(box, dtype=float).reshape(-1, 2)
+            x, y = round(float(pts[:, 0].mean()), 1), round(float(pts[:, 1].mean()), 1)
+            lines.append({"x": x, "y": y, "text": text, "score": round(float(score), 3)})
+
+        lines.sort(key=lambda item: (item["y"], item["x"]))
+        text = lines
     else:
         return "文件格式必须是txt, docx, pdf或图片", ""
 

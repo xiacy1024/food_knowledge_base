@@ -1,10 +1,11 @@
 const store = require('../../utils/ingredient-store');
-const knowledgeApi = require('../../utils/knowledge-api');
-const recipeApi = require('../../utils/recipe-api');
+const api = require('../../utils/api');
+
+const CATEGORIES = ['鸡肉', '鸭肉', '猪肉', '牛肉', '羊肉', '其它'];
 
 Page({
     data: {
-      categories: recipeApi.CATEGORIES,
+      categories: CATEGORIES,
       activeCategory: '鸡肉',
         items: [],
         quickQuestions: ['怎么做才好吃？', '能保存多久？', '适合搭配什么？'],
@@ -74,7 +75,7 @@ Page({
         if (!this.data.selected) return;
         this.setData({ asking: true, answer: '' });
         const self = this;
-        knowledgeApi.ask(this.data.selected, question).then(function (result) {
+        api.ask(this.data.selected, question).then(function (result) {
             if (result.error || !result.data) {
                 self.setData({ asking: false, answer: '知识库暂时没有返回内容，请稍后再试。' });
                 return;

@@ -21,5 +21,8 @@ def insert_data_by_sql(sql, params=()):
     with closing(get_conn()) as conn:
         with conn:
             cursor = conn.cursor()
-            cursor.execute(sql, params)
+            if isinstance(params, list):
+                cursor.executemany(sql, params)
+            else:
+                cursor.execute(sql, params)
             return cursor.lastrowid

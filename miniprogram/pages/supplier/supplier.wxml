@@ -1,109 +1,213 @@
 <view class="page supplier-page">
     <view class="page-head">
-        <text class="page-eyebrow">补给官 · 原「采购」</text>
+        <text class="page-eyebrow">补给官 · 食材与知识库</text>
         <text class="page-title">把食材补进家里</text>
-        <text class="page-sub">手动录入或上传清单，每一项食材都会自动预留独立知识库接口。</text>
+        <text class="page-sub">上传清单解析食材，逐项编辑类别与类型，并关联对应的食品知识库。</text>
     </view>
 
     <view class="action-grid">
-        <view class="action-item action-orange" data-panel="form" bindtap="openPanel">
-            <view class="action-mark">录</view>
-            <text class="action-name">手动录入</text>
-            <text class="action-desc">填写名称、数量和储存方式</text>
-        </view>
-        <view class="action-item action-green" data-panel="file" bindtap="openPanel">
+        <view class="action-item action-green" bindtap="chooseFoodFile">
             <view class="action-mark">单</view>
             <text class="action-name">上传清单</text>
-            <text class="action-desc">从 txt / csv 批量导入</text>
+            <text class="action-desc">解析名称、类别、类型</text>
         </view>
-    </view>
-
-    <view class="card panel" wx:if="{{panel === 'form'}}">
-        <text class="section-title">新增食材</text>
-        <view class="field">
-            <text class="field-label">食材名称</text>
-            <input class="field-input" value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="例如：菠菜" />
+        <view class="action-item action-orange" bindtap="openKnowledgeCreate">
+            <view class="action-mark">库</view>
+            <text class="action-name">新建知识库</text>
+            <text class="action-desc">手动录入或上传文件</text>
         </view>
-        <view class="field-row">
-            <view class="field field-half">
-                <text class="field-label">数量</text>
-                <input class="field-input" type="number" value="{{form.quantity}}" data-field="quantity" bindinput="onInput" placeholder="1" />
-            </view>
-            <view class="field field-half">
-                <text class="field-label">单位</text>
-                <picker mode="selector" range="{{units}}" value="{{form.unitIndex}}" data-field="unit" bindchange="onPickerChange">
-                    <view class="picker-value">{{units[form.unitIndex]}}</view>
-                </picker>
-            </view>
-        </view>
-        <view class="field-row">
-            <view class="field field-half">
-                <text class="field-label">储存方式</text>
-                <picker mode="selector" range="{{storages}}" value="{{form.storageIndex}}" data-field="storage" bindchange="onPickerChange">
-                    <view class="picker-value">{{storages[form.storageIndex]}}</view>
-                </picker>
-            </view>
-            <view class="field field-half">
-                <text class="field-label">分类</text>
-                <picker mode="selector" range="{{categories}}" value="{{form.categoryIndex}}" data-field="category" bindchange="onPickerChange">
-                    <view class="picker-value">{{categories[form.categoryIndex]}}</view>
-                </picker>
-            </view>
-        </view>
-        <view class="field">
-            <text class="field-label">保质期至</text>
-            <picker mode="date" value="{{form.expireAt}}" bindchange="onDateChange">
-                <view class="picker-value">{{form.expireAt || '请选择日期（可选）'}}</view>
-            </picker>
-        </view>
-        <view class="field">
-            <text class="field-label">备注</text>
-            <input class="field-input" value="{{form.note}}" data-field="note" bindinput="onInput" placeholder="例如：准备做凉拌菜" />
-        </view>
-        <view class="kb-row">
-            <view class="kb-copy">
-                <text class="field-label">关联独立知识库</text>
-                <text class="tiny">接口 /api/knowledge/{ingredientId}/ask</text>
-            </view>
-            <switch checked="{{form.knowledgeEnabled}}" color="#dd6b35" bindchange="onSwitchChange" />
-        </view>
-        <button class="primary-btn submit-btn" bindtap="submit">保存到库存</button>
-    </view>
-
-    <view class="card panel" wx:if="{{panel === 'file'}}">
-        <text class="section-title">上传采购清单</text>
-        <text class="panel-desc">支持 txt / csv，每行格式为：名称,数量,单位,储存方式。首行表头会自动跳过。</text>
-        <view class="sample-code">名称,数量,单位,储存方式
-胡萝卜,3,根,冷藏
-土豆,2,斤,阴凉处</view>
-        <button class="primary-btn submit-btn" bindtap="chooseFile">选择清单文件</button>
-        <button class="ghost-btn demo-btn" bindtap="importDemo">体验示例导入</button>
-        <text class="tiny file-tip">小程序里需要从聊天会话选择文件；体验示例导入可跳过这一步。</text>
     </view>
 
     <view class="list-head">
-        <text class="section-title">当前库存</text>
-        <text class="muted">共 {{items.length}} 项</text>
+        <text class="section-title">食品列表</text>
+        <text class="muted">共 {{foodItems.length}} 项 · 可编辑</text>
     </view>
 
-    <view class="stock-list" wx:if="{{items.length > 0}}">
-        <view class="card stock-item" wx:for="{{items}}" wx:key="id">
-            <view class="stock-top">
-                <text class="stock-name">{{item.name}}</text>
-                <text class="tag">{{item.quantityText}}</text>
+    <view class="food-list" wx:if="{{foodItems.length > 0}}">
+        <view class="card food-item" wx:for="{{foodItems}}" wx:key="index">
+            <view class="food-index">第 {{index + 1}} 项</view>
+
+            <view class="field-row">
+            <view class="field field-half">
+                <text class="field-label">食材名称</text>
+                <input class="field-input" value="{{item.name}}" data-index="{{index}}" data-field="name"
+                       bindinput="onFoodInput" placeholder="请输入名称" />
             </view>
-            <view class="stock-meta">
-                <text class="tag tag-ok">{{item.storage}}</text>
-                <text class="tag" wx:if="{{item.expiringSoon}}">{{item.expiryText}}</text>
-                <text class="tag" wx:else>{{item.expiryText}}</text>
+            <view class="field field-half">
+                <text class="field-label">食品知识库{{item.knowledgeOptions.length > 0 ? '（匹配 ' + item.knowledgeOptions.length + ' 项）' : ''}}</text>
+                <picker wx:if="{{item.knowledgeOptions.length > 0}}" mode="selector"
+                        range="{{item.knowledgeNames}}" value="{{item.knowledgeIndex}}"
+                        data-index="{{index}}" bindchange="onKnowledgeChange">
+                    <view class="picker-value {{item.knowledgeName ? '' : 'picker-placeholder'}}">
+                        {{item.knowledgeName || '点击选择知识库'}}
+                    </view>
+                </picker>
+                <view wx:else class="picker-value picker-empty">暂无匹配的食品知识库</view>
+                <text wx:if="{{item.knowledgeName}}" class="detail-link" data-index="{{index}}"
+                      bindtap="openKnowledgeDetail">查看全部信息 ›</text>
             </view>
-            <text class="tiny stock-kb">知识库 {{item.knowledgeDocs}} 条 · {{item.knowledge.askEndpoint}}</text>
+            </view>
+
+            <view class="field-row">
+                <view class="field field-half">
+                    <text class="field-label">类别</text>
+                    <picker mode="selector" range="{{categories}}" value="{{item.categoryIndex}}"
+                            data-index="{{index}}" data-field="category" bindchange="onFoodPickerChange">
+                        <view class="picker-value">{{item.category}}</view>
+                    </picker>
+                </view>
+                <view class="field field-half">
+                    <text class="field-label">类型</text>
+                    <picker mode="selector" range="{{foodTypes}}" value="{{item.typeIndex}}"
+                            data-index="{{index}}" data-field="type" bindchange="onFoodPickerChange">
+                        <view class="picker-value">{{item.type}}</view>
+                    </picker>
+                </view>
+            </view>
+
+            
         </view>
     </view>
 
     <view class="card empty-state" wx:else>
-        <view class="empty-mark">空</view>
-        <text class="empty-title">库存还是空的</text>
-        <text class="empty-desc">录入第一项食材，开始搭建家里的知识库。</text>
+        <view class="empty-mark">单</view>
+        <text class="empty-title">还没有食品清单</text>
+        <text class="empty-desc">上传清单文件后，可在这里编辑食材信息与知识库。</text>
+    </view>
+
+    <button class="primary-btn confirm-btn" wx:if="{{foodItems.length > 0}}"
+            loading="{{savingItems}}" disabled="{{savingItems}}" bindtap="confirmFoodItems">
+        {{savingItems ? '入库中…' : '确认入库'}}
+    </button>
+
+    <!-- 知识库详情 -->
+    <view class="modal-mask" wx:if="{{kbDetail}}" bindtap="closeKnowledgeDetail">
+        <view class="editor-sheet" catchtap="noop">
+            <view class="sheet-head">
+                <text class="sheet-title">{{kbDetail.name}}</text>
+                <text class="sheet-close" catchtap="closeKnowledgeDetail">×</text>
+            </view>
+            <scroll-view class="sheet-scroll" scroll-y>
+                <view class="detail-row">
+                    <text class="detail-label">类别</text>
+                    <text class="detail-value">{{kbDetail.ingredient_category || '—'}}</text>
+                </view>
+                <view class="detail-row">
+                    <text class="detail-label">类型</text>
+                    <text class="detail-value">{{kbDetail.item_type || '—'}}</text>
+                </view>
+                <view class="detail-row">
+                    <text class="detail-label">数量</text>
+                    <text class="detail-value">{{kbDetail.quantity || '—'}}</text>
+                </view>
+                <view class="detail-block">
+                    <text class="detail-label">食材特点</text>
+                    <text class="detail-long">{{kbDetail.ingredient_feature || '—'}}</text>
+                </view>
+                <view class="detail-block">
+                    <text class="detail-label">描述</text>
+                    <text class="detail-long">{{kbDetail.description || '—'}}</text>
+                </view>
+                <view class="detail-block">
+                    <text class="detail-label">推荐做法</text>
+                    <text class="detail-long">{{kbDetail.recommended_recipe || '—'}}</text>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+
+    <!-- 新建食品知识库 -->
+    <view class="modal-mask" wx:if="{{panel === 'knowledge'}}" bindtap="closeKnowledgeCreate">
+        <view class="editor-sheet" catchtap="noop">
+            <view class="sheet-head">
+                <text class="sheet-title">新建食品知识库</text>
+                <text class="sheet-close" catchtap="closeKnowledgeCreate">×</text>
+            </view>
+            <text class="tiny sheet-tip">可手动输入，也可上传文件解析；下方条目均可编辑，确认后入库。</text>
+
+            <view class="upload-block">
+                <text class="field-label">上传文件解析（可多次选择）</text>
+                <text class="tiny">支持 txt / pdf / docx / jpg / png。可多次选择累积文件，全部选好后点「解析文件」，多个文件只生成一条知识库。</text>
+                <view class="kb-files" wx:if="{{kbFiles.length > 0}}">
+                    <view class="kb-file" wx:for="{{kbFiles}}" wx:key="index">
+                        <text class="kb-file-name">{{item.name}}</text>
+                        <text class="kb-file-remove" data-index="{{index}}" bindtap="removeKbFile">×</text>
+                    </view>
+                </view>
+                <view class="upload-actions">
+                    <button class="ghost-btn" bindtap="chooseKnowledgeFiles">+ 选择文件</button>
+                    <button class="ghost-btn" bindtap="parseKnowledgeFiles">解析文件{{kbFiles.length > 0 ? '（' + kbFiles.length + '）' : ''}}</button>
+                </view>
+                <view class="upload-actions">
+                    <button class="ghost-btn" bindtap="addKbDraft">+ 手动添加一条</button>
+                </view>
+            </view>
+
+            <scroll-view class="sheet-scroll" scroll-y>
+                <view class="card kb-draft" wx:for="{{kbDrafts}}" wx:key="index">
+                    <view class="draft-head">
+                        <text class="draft-title">知识库 {{index + 1}}</text>
+                        <text class="draft-remove" data-index="{{index}}" bindtap="removeKbDraft">删除</text>
+                    </view>
+
+                    <view class="field">
+                        <text class="field-label">知识库名称 *</text>
+                        <input class="field-input" value="{{item.name}}" data-index="{{index}}" data-field="name"
+                               bindinput="onKbInput" placeholder="请输入名称" />
+                    </view>
+
+                    <view class="field-row">
+                        <view class="field field-half">
+                            <text class="field-label">类别</text>
+                            <picker mode="selector" range="{{categories}}" value="{{item.ingredient_categoryIndex}}"
+                                    data-index="{{index}}" data-field="ingredient_category" bindchange="onKbPickerChange">
+                                <view class="picker-value">{{item.ingredient_category}}</view>
+                            </picker>
+                        </view>
+                        <view class="field field-half">
+                            <text class="field-label">类型</text>
+                            <picker mode="selector" range="{{foodTypes}}" value="{{item.item_typeIndex}}"
+                                    data-index="{{index}}" data-field="item_type" bindchange="onKbPickerChange">
+                                <view class="picker-value">{{item.item_type}}</view>
+                            </picker>
+                        </view>
+                    </view>
+
+                        <view class="field">
+                            <text class="field-label">食材特点</text>
+                            <input class="field-input" value="{{item.ingredient_feature}}" data-index="{{index}}"
+                                   data-field="ingredient_feature" bindinput="onKbInput" placeholder="特点描述" />
+                        </view>
+
+                    <view class="field field-half">
+                            <text class="field-label">数量</text>
+                            <input class="field-input" value="{{item.quantity}}" data-index="{{index}}"
+                                   data-field="quantity" bindinput="onKbInput" placeholder="如：500g" />
+                        </view>
+
+                    <view class="field">
+                        <text class="field-label">描述</text>
+                        <textarea class="field-textarea" value="{{item.description}}" data-index="{{index}}"
+                                  data-field="description" bindinput="onKbInput" placeholder="食材描述"
+                                  maxlength="-1" auto-height />
+                    </view>
+
+                    <view class="field">
+                        <text class="field-label">推荐做法</text>
+                        <textarea class="field-textarea" value="{{item.recommended_recipe}}" data-index="{{index}}"
+                                  data-field="recommended_recipe" bindinput="onKbInput" placeholder="推荐的烹饪做法"
+                                  maxlength="-1" auto-height />
+                    </view>
+                </view>
+
+                <button class="primary-btn sheet-submit" loading="{{savingParsed}}" disabled="{{savingParsed}}" bindtap="submitParsedKnowledge">
+                    {{savingParsed ? '入库中…' : '解析结果入库'}}
+                </button>
+            </scroll-view>
+
+            <button class="primary-btn sheet-submit" loading="{{saving}}" disabled="{{saving}}" bindtap="submitKnowledge">
+                {{saving ? '入库中…' : '确认入库'}}
+            </button>
+        </view>
     </view>
 </view>
