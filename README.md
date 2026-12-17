@@ -1,0 +1,2 @@
+# food_knowledge_base
+家庭食材管理知识库开发和RAG应用
