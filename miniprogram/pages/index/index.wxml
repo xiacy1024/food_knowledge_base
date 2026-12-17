@@ -1,0 +1,54 @@
+<view class="page role-page">
+    <view class="topbar">
+        <view class="brand-mark">家</view>
+        <view class="brand-text">
+            <text class="brand-name">家里有啥</text>
+            <text class="brand-sub">一家人的食材协作台</text>
+        </view>
+    </view>
+
+    <view class="hero-card">
+        <view class="hero-head">
+            <text class="hero-label">今日库存</text>
+            <text class="hero-badge">本地 Mock 数据</text>
+        </view>
+        <view class="hero-stats">
+            <view class="stat">
+                <text class="stat-num">{{stats.total}}</text>
+                <text class="stat-label">种食材</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat">
+                <text class="stat-num">{{stats.low}}</text>
+                <text class="stat-label">库存偏少</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat">
+                <text class="stat-num">{{stats.expiring}}</text>
+                <text class="stat-label">快到期</text>
+            </view>
+        </view>
+        <text class="hero-tip">选一个角色，开始今天的事</text>
+    </view>
+
+    <view class="section-head">
+        <text class="section-title">选择角色</text>
+        <text class="muted">随时可以切换</text>
+    </view>
+
+    <view class="role-list">
+        <view class="role-card role-{{item.theme}}" wx:for="{{roles}}" wx:key="key" data-path="{{item.path}}" bindtap="goRole">
+            <view class="role-icon">{{item.short}}</view>
+            <view class="role-body">
+                <view class="role-name-row">
+                    <text class="role-name">{{item.name}}</text>
+                    <text class="role-origin">原「{{item.origin}}」</text>
+                </view>
+                <text class="role-desc">{{item.desc}}</text>
+            </view>
+            <text class="role-arrow">›</text>
+        </view>
+    </view>
+
+    <view class="footer-note">知识库接口已预留，后端接入后即可返回真实答案</view>
+</view>

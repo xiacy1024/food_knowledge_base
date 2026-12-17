@@ -1,0 +1,67 @@
+<view class="page chef-page">
+    <view class="page-head">
+        <text class="page-eyebrow">掌勺人 · 原「厨师」</text>
+        <text class="page-title">看看还能做什么</text>
+        <text class="page-sub">每种食材都有自己的知识库，点「问一问」就能查做法、搭配和保存方法。</text>
+    </view>
+
+    <!-- 顶部分类目录 -->
+    <scroll-view class="category-tabs" scroll-x>
+      <view class='theme-green'>
+        <view class="category-tab {{activeCategory === item ? 'tab-active' : ''}}"
+              wx:for="{{categories}}" wx:key="*this"
+              data-category="{{item}}" bindtap="switchCategory">{{item}}</view>
+        </view>   
+      </scroll-view>
+
+    <view class="summary-bar">
+        <text class="summary-text">可用食材 {{items.length}} 种</text>
+        <text class="summary-note">知识库由 Mock 接口返回</text>
+    </view>
+
+    <view class="chef-list" wx:if="{{items.length > 0}}">
+        <view class="card chef-item" wx:for="{{items}}" wx:key="id">
+            <view class="chef-top">
+                <view class="chef-title-wrap">
+                    <text class="chef-name">{{item.name}}</text>
+                    <text class="tag tag-ok">{{item.storage}}</text>
+                </view>
+                <text class="chef-qty">{{item.quantityText}}</text>
+            </view>
+            <text class="chef-expiry {{item.expiringSoon ? 'expiry-warn' : ''}}">{{item.expiryText}}</text>
+            <button class="ask-btn" size="mini" data-id="{{item.id}}" bindtap="openAsk">问一问</button>
+        </view>
+    </view>
+
+    <view class="card empty-state" wx:else>
+        <view class="empty-mark">空</view>
+        <text class="empty-title">没有可用食材</text>
+        <text class="empty-desc">让补给官先录入一些食材吧。</text>
+    </view>
+
+    <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeAsk">
+        <view class="ask-sheet" catchtap="noop">
+            <view class="sheet-head">
+                <text class="sheet-title">问问「{{selected.name}}」</text>
+                <text class="sheet-close" catchtap="closeAsk">×</text>
+            </view>
+            <text class="tiny sheet-endpoint">{{selected.knowledge.askEndpoint}}</text>
+
+            <view class="quick-list">
+                <text class="quick-chip" wx:for="{{quickQuestions}}" wx:key="*this" data-question="{{item}}" bindtap="useQuick">{{item}}</text>
+            </view>
+
+            <input class="question-input" value="{{question}}" bindinput="onQuestionInput" placeholder="例如：这个食材怎么做才好吃？" confirm-type="send" bindconfirm="ask" />
+
+            <button class="primary-btn ask-submit" loading="{{asking}}" disabled="{{asking}}" bindtap="ask">{{asking ? '知识库检索中…' : '向知识库提问'}}</button>
+
+            <view class="answer-card" wx:if="{{answer}}">
+                <view class="answer-head">
+                    <text class="answer-label">知识库回答</text>
+                    <text class="tiny">Mock 返回</text>
+                </view>
+                <text class="answer-text">{{answer}}</text>
+            </view>
+        </view>
+    </view>
+</view>

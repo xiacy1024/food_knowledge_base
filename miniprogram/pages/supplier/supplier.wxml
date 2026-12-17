@@ -1,0 +1,109 @@
+<view class="page supplier-page">
+    <view class="page-head">
+        <text class="page-eyebrow">补给官 · 原「采购」</text>
+        <text class="page-title">把食材补进家里</text>
+        <text class="page-sub">手动录入或上传清单，每一项食材都会自动预留独立知识库接口。</text>
+    </view>
+
+    <view class="action-grid">
+        <view class="action-item action-orange" data-panel="form" bindtap="openPanel">
+            <view class="action-mark">录</view>
+            <text class="action-name">手动录入</text>
+            <text class="action-desc">填写名称、数量和储存方式</text>
+        </view>
+        <view class="action-item action-green" data-panel="file" bindtap="openPanel">
+            <view class="action-mark">单</view>
+            <text class="action-name">上传清单</text>
+            <text class="action-desc">从 txt / csv 批量导入</text>
+        </view>
+    </view>
+
+    <view class="card panel" wx:if="{{panel === 'form'}}">
+        <text class="section-title">新增食材</text>
+        <view class="field">
+            <text class="field-label">食材名称</text>
+            <input class="field-input" value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="例如：菠菜" />
+        </view>
+        <view class="field-row">
+            <view class="field field-half">
+                <text class="field-label">数量</text>
+                <input class="field-input" type="number" value="{{form.quantity}}" data-field="quantity" bindinput="onInput" placeholder="1" />
+            </view>
+            <view class="field field-half">
+                <text class="field-label">单位</text>
+                <picker mode="selector" range="{{units}}" value="{{form.unitIndex}}" data-field="unit" bindchange="onPickerChange">
+                    <view class="picker-value">{{units[form.unitIndex]}}</view>
+                </picker>
+            </view>
+        </view>
+        <view class="field-row">
+            <view class="field field-half">
+                <text class="field-label">储存方式</text>
+                <picker mode="selector" range="{{storages}}" value="{{form.storageIndex}}" data-field="storage" bindchange="onPickerChange">
+                    <view class="picker-value">{{storages[form.storageIndex]}}</view>
+                </picker>
+            </view>
+            <view class="field field-half">
+                <text class="field-label">分类</text>
+                <picker mode="selector" range="{{categories}}" value="{{form.categoryIndex}}" data-field="category" bindchange="onPickerChange">
+                    <view class="picker-value">{{categories[form.categoryIndex]}}</view>
+                </picker>
+            </view>
+        </view>
+        <view class="field">
+            <text class="field-label">保质期至</text>
+            <picker mode="date" value="{{form.expireAt}}" bindchange="onDateChange">
+                <view class="picker-value">{{form.expireAt || '请选择日期（可选）'}}</view>
+            </picker>
+        </view>
+        <view class="field">
+            <text class="field-label">备注</text>
+            <input class="field-input" value="{{form.note}}" data-field="note" bindinput="onInput" placeholder="例如：准备做凉拌菜" />
+        </view>
+        <view class="kb-row">
+            <view class="kb-copy">
+                <text class="field-label">关联独立知识库</text>
+                <text class="tiny">接口 /api/knowledge/{ingredientId}/ask</text>
+            </view>
+            <switch checked="{{form.knowledgeEnabled}}" color="#dd6b35" bindchange="onSwitchChange" />
+        </view>
+        <button class="primary-btn submit-btn" bindtap="submit">保存到库存</button>
+    </view>
+
+    <view class="card panel" wx:if="{{panel === 'file'}}">
+        <text class="section-title">上传采购清单</text>
+        <text class="panel-desc">支持 txt / csv，每行格式为：名称,数量,单位,储存方式。首行表头会自动跳过。</text>
+        <view class="sample-code">名称,数量,单位,储存方式
+胡萝卜,3,根,冷藏
+土豆,2,斤,阴凉处</view>
+        <button class="primary-btn submit-btn" bindtap="chooseFile">选择清单文件</button>
+        <button class="ghost-btn demo-btn" bindtap="importDemo">体验示例导入</button>
+        <text class="tiny file-tip">小程序里需要从聊天会话选择文件；体验示例导入可跳过这一步。</text>
+    </view>
+
+    <view class="list-head">
+        <text class="section-title">当前库存</text>
+        <text class="muted">共 {{items.length}} 项</text>
+    </view>
+
+    <view class="stock-list" wx:if="{{items.length > 0}}">
+        <view class="card stock-item" wx:for="{{items}}" wx:key="id">
+            <view class="stock-top">
+                <text class="stock-name">{{item.name}}</text>
+                <text class="tag">{{item.quantityText}}</text>
+            </view>
+            <view class="stock-meta">
+                <text class="tag tag-ok">{{item.storage}}</text>
+                <text class="tag" wx:if="{{item.expiringSoon}}">{{item.expiryText}}</text>
+                <text class="tag" wx:else>{{item.expiryText}}</text>
+            </view>
+            <text class="tiny stock-kb">知识库 {{item.knowledgeDocs}} 条 · {{item.knowledge.askEndpoint}}</text>
+        </view>
+    </view>
+
+    <view class="card empty-state" wx:else>
+        <view class="empty-mark">空</view>
+        <text class="empty-title">库存还是空的</text>
+        <text class="empty-desc">录入第一项食材，开始搭建家里的知识库。</text>
+    </view>
+</view>

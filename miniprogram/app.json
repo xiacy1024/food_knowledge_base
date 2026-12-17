@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/recipe/recipe",
+    "pages/supplier/supplier",
+    "pages/chef/chef",
+    "pages/eater/eater"
+  ],
+  "window": {
+    "navigationBarTitleText": "家里有啥",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#faf7f2",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

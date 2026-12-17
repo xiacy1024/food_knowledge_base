@@ -1,0 +1,204 @@
+.role-page {
+    padding-top: 40rpx;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+}
+
+.brand-mark {
+    display: flex;
+    width: 76rpx;
+    height: 76rpx;
+    align-items: center;
+    border-radius: 22rpx;
+    background: #dd6b35;
+    color: #ffffff;
+    font-size: 34rpx;
+    font-weight: 700;
+    justify-content: center;
+}
+
+.brand-text {
+    display: flex;
+    margin-left: 20rpx;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.brand-sub {
+    margin-top: 6rpx;
+    color: #8b8378;
+    font-size: 23rpx;
+}
+
+.hero-card {
+    box-sizing: border-box;
+    margin-top: 32rpx;
+    padding: 32rpx;
+    border-radius: 28rpx;
+    background: #2f4738;
+    color: #ffffff;
+}
+
+.hero-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-label {
+    font-size: 26rpx;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.hero-badge {
+    padding: 6rpx 14rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 20rpx;
+    opacity: 0.9;
+}
+
+.hero-stats {
+    display: flex;
+    margin-top: 28rpx;
+    align-items: center;
+}
+
+.stat {
+    display: flex;
+    min-width: 150rpx;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-size: 52rpx;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.stat-label {
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    opacity: 0.72;
+}
+
+.stat-divider {
+    width: 2rpx;
+    height: 56rpx;
+    margin-right: 24rpx;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.hero-tip {
+    display: block;
+    margin-top: 28rpx;
+    font-size: 23rpx;
+    opacity: 0.75;
+}
+
+.section-head {
+    display: flex;
+    margin-top: 40rpx;
+    margin-bottom: 20rpx;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.role-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.role-card {
+    display: flex;
+    box-sizing: border-box;
+    margin-bottom: 18rpx;
+    padding: 26rpx 24rpx;
+    align-items: center;
+    border: 2rpx solid #eee6da;
+    border-radius: 24rpx;
+    background: #ffffff;
+}
+
+.role-icon {
+    display: flex;
+    width: 84rpx;
+    height: 84rpx;
+    flex-shrink: 0;
+    align-items: center;
+    border-radius: 22rpx;
+    font-size: 34rpx;
+    font-weight: 700;
+    justify-content: center;
+}
+
+.role-purple .role-icon {
+    background: #f3eefb;
+    color: #7a4fb5;
+}
+
+.role-orange .role-icon {
+    background: #fff0e6;
+    color: #d15f24;
+}
+
+.role-green .role-icon {
+    background: #eaf5ee;
+    color: #3b7a55;
+}
+
+.role-blue .role-icon {
+    background: #eaf0fb;
+    color: #4668ad;
+}
+
+.role-body {
+    display: flex;
+    margin-left: 22rpx;
+    flex: 1;
+    flex-direction: column;
+}
+
+.role-name-row {
+    display: flex;
+    align-items: baseline;
+}
+
+.role-name {
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.role-origin {
+    margin-left: 14rpx;
+    color: #a0988d;
+    font-size: 21rpx;
+}
+
+.role-desc {
+    margin-top: 10rpx;
+    color: #776e63;
+    font-size: 23rpx;
+    line-height: 1.5;
+}
+
+.role-arrow {
+    margin-left: 12rpx;
+    color: #b6ada1;
+    font-size: 44rpx;
+}
+
+.footer-note {
+    margin-top: 24rpx;
+    color: #a0988d;
+    font-size: 21rpx;
+    text-align: center;
+}

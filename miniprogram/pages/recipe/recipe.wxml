@@ -1,0 +1,175 @@
+<view class="page recipe-page">
+    <view class="page-head">
+        <text class="page-eyebrow">掌谱人 · 原「菜品知识库维护」</text>
+        <text class="page-title">维护菜品知识库</text>
+        <text class="page-sub">按肉类目录管理菜品，上传文件或手动录入，解析确认后再入库。</text>
+    </view>
+
+    <scroll-view class="category-tabs" scroll-x>
+        <view class='theme-purple'>
+        <view class="category-tab {{activeCategory === item ? 'tab-active' : ''}}"
+              wx:for="{{categories}}" wx:key="*this"
+              data-category="{{item}}" bindtap="switchCategory">{{item}}</view>
+        </view>
+    </scroll-view>
+
+    <view class="catalog-head">
+        <text class="section-title">{{activeCategory}} · 菜品目录</text>
+        <text class="muted">共 {{dishes.length}} 道</text>
+    </view>
+
+    <view class="dish-list" wx:if="{{dishes.length > 0}}">
+        <view class="card dish-item" wx:for="{{dishes}}" wx:key="id">
+            <view class="dish-top">
+                <text class="dish-name">{{item.name}}</text>
+                <text class="dish-id">#{{item.id}}</text>
+            </view>
+            <view class="dish-tags">
+                <text class="tag tag-ok">{{item.taste || '口味待补'}}</text>
+            </view>
+            <button class="detail-btn" size="mini" data-index="{{index}}" bindtap="openDetail">查看详情</button>
+        </view>
+    </view>
+
+    <view class="card empty-state" wx:else>
+        <view class="empty-mark">谱</view>
+        <text class="empty-title">{{activeCategory}}目录还没有菜品</text>
+        <text class="empty-desc">点下方按钮录入或上传文件，建立这道菜的知识库。</text>
+    </view>
+
+    <button class="primary-btn add-entry" bindtap="openCreate">+ 新增 / 上传菜品</button>
+
+    <view class="modal-mask" wx:if="{{panel === 'create'}}" bindtap="closePanel">
+        <view class="editor-sheet" catchtap="noop">
+            <view class="sheet-head">
+                <text class="sheet-title">编辑菜品信息</text>
+                <text class="sheet-close" catchtap="closePanel">×</text>
+            </view>
+            <text class="tiny sheet-tip">共 7 项信息，带 * 为必填。确认后才会调用接口入库。</text>
+
+            <scroll-view class="sheet-scroll" scroll-y>
+                <view class="field">
+                    <text class="field-label">菜品名称 *</text>
+                    <input class="field-input" value="{{form.name}}" data-field="name" bindinput="onFormInput" placeholder="例如：香菇滑鸡" />
+                </view>
+                <view class="field-row">
+                    <view class="field field-half">
+                        <text class="field-label">所属目录</text>
+                        <picker mode="selector" range="{{categories}}" value="{{form.category}}"
+                                data-field="category" bindchange="onCategoryChange">
+                            <view class="picker-value">{{form.category}}</view>
+                        </picker>
+                    </view>
+                </view>
+                <view class="field">
+                    <text class="field-label">对原料的要求</text>
+                    <input class="field-input" value="{{form.main_ingredient_requirement}}" data-field="ingredientRequirement" bindinput="onFormInput" placeholder="种类、部位、月龄、用量等" />
+                </view>
+                <view class="field-row">
+                    <view class="field field-half">
+                        <text class="field-label">主要制作方法</text>
+                        <input class="field-input" value="{{form.cooking_main_method}}" data-field="cookingMethod" bindinput="onFormInput" placeholder="如：蒸 / 炒" />
+                    </view>
+                    <view class="field field-half">
+                        <text class="field-label">制作时长</text>
+                        <input class="field-input" value="{{form.cooking_time}}分钟" data-field="cookingTime" bindinput="onFormInput" placeholder="如：15分钟" />
+                    </view>
+                </view> 
+                <view class="field">
+                        <text class="field-label">口味特点</text>
+                        <input class="field-input" value="{{form.taste}}" data-field="taste" bindinput="onFormInput" placeholder="如：咸鲜滑嫩" />
+                    </view>
+                <view class="field">
+                    <text class="field-label">原料</text>
+                    <textarea class="field-input" value="{{form.ingredient_all}}" data-field="cookingDetails"
+                              bindinput="onFormInput" placeholder="原料信息" maxlength="-1" auto-height />
+                </view>
+                <view class="field">
+                    <text class="field-label">制作步骤</text>
+                    <textarea class="field-textarea" value="{{form.cooking_steps}}" data-field="cookingDetails"
+                              bindinput="onFormInput" placeholder="步骤、火候、时间、技巧等" maxlength="-1" auto-height />
+                </view>
+                <view class="field">
+                    <text class="field-label">注意事项</text>
+                    <textarea class="field-input" value="{{form.precaution}}" data-field="precaution"
+                              bindinput="onFormInput" placeholder="步骤、火候、时间、技巧等" maxlength="-1" auto-height />
+                </view>
+                <view class="upload-block">
+                    <text class="field-label">或上传文件解析</text>
+                    <text class="tiny">支持 txt / docx / pdf，大小不能超过10M。解析后仍需在此确认。</text>
+                    <view class="upload-actions">
+                        <button class="ghost-btn" bindtap="chooseFile">选择文件解析</button>
+                    </view>
+                </view>
+            </scroll-view>
+
+            <button class="primary-btn sheet-submit" loading="{{saving}}" disabled="{{saving}}" bindtap="confirmCreate">
+                {{saving ? '入库中…' : '确定入库'}}
+            </button>
+        </view>
+    </view>
+
+    <view class="modal-mask" wx:if="{{panel === 'preview'}}" bindtap="closePanel">
+        <view class="editor-sheet" catchtap="noop">
+            <view class="sheet-head">
+                <text class="sheet-title">解析结果（{{parsedDrafts.length}} 道）</text>
+                <text class="sheet-close" catchtap="closePanel">×</text>
+            </view>
+            <text class="tiny sheet-tip">可逐条编辑后再入库；确认后才会调用接口。</text>
+            <scroll-view class="sheet-scroll" scroll-y>
+                <view class="card draft-item" wx:for="{{parsedDrafts}}" wx:key="index">
+                    <view class="draft-top">
+                        <text class="dish-name">{{item.name || '（未命名）'}}</text>
+                        <text class="edit-link" data-index="{{index}}" bindtap="editDraft">编辑</text>
+                    </view>
+                    <text class="tiny draft-line">目录：{{item.category}} · 做法：{{item.cookingMethod || '—'}} · 口味：{{item.taste || '—'}}</text>
+                    <text class="tiny draft-line">原料：{{item.ingredientRequirement || '—'}}</text>
+                    <text class="tiny draft-line">细节：{{item.cookingDetails || '—'}}</text>
+                </view>
+            </scroll-view>
+            <button class="primary-btn sheet-submit" loading="{{saving}}" disabled="{{saving}}" bindtap="confirmDrafts">
+                {{saving ? '入库中…' : '确认全部入库'}}
+            </button>
+        </view>
+    </view>
+
+    <!-- 详情面板 -->
+    <view class="modal-mask" wx:if="{{panel === 'detail'}}" bindtap="closePanel">
+        <view class="editor-sheet" catchtap="noop">
+            <view class="sheet-head">
+                <text class="sheet-title">{{detail.name}}</text>
+                <text class="sheet-close" catchtap="closePanel">×</text>
+            </view>
+            <scroll-view class="sheet-scroll" scroll-y>
+              <view class="detail-row">
+                    <text class="detail-label">口味特点</text>
+                    <text class="detail-value">{{detail.taste || '—'}}</text>
+                </view>
+                <view class="detail-row">
+                    <text class="detail-label">主要制作方法</text>
+                    <text class="detail-value">{{detail.cooking_main_method || '—'}}</text>
+                </view>
+                <view class="detail-row">
+                    <text class="detail-label">制作时长</text>
+                    <text class="detail-value">{{detail.cooking_time + '分钟' || '—'}}</text>
+                </view>
+                <view class="detail-row">
+                    <text class="detail-label">对原料的要求</text>
+                    <text class="detail-value">{{detail.main_ingredient_requirement || '—'}}</text>
+                </view>
+              <view class="detail-block">
+                    <text class="detail-label">原料</text>
+                    <text class="detail-long">{{detail.ingredient_all || '—'}}</text>
+                </view>
+                <view class="detail-block">
+                    <text class="detail-label">制作步骤</text>
+                    <text class="detail-long">{{detail.cooking_steps || '—'}}</text>
+                </view>
+                <view class="detail-block">
+                    <text class="detail-label">注意事项</text>
+                    <text class="detail-long">{{detail.precaution || '—'}}</text>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+</view>

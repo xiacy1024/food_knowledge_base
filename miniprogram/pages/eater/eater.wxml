@@ -1,0 +1,54 @@
+<view class="page eater-page">
+    <view class="page-head">
+        <text class="page-eyebrow">干饭人 · 原「吃货」</text>
+        <text class="page-title">吃了就改，库存不骗人</text>
+        <text class="page-sub">点数量可以直接改，用加减号快速记录吃掉多少，不想要的也能清掉。</text>
+    </view>
+
+    <view class="summary-bar">
+        <text class="summary-text">库存 {{items.length}} 项</text>
+        <text class="summary-note">修改会即时保存到本地</text>
+    </view>
+
+    <view class="eater-list" wx:if="{{items.length > 0}}">
+        <view class="card eater-item" wx:for="{{items}}" wx:key="id">
+            <view class="eater-top">
+                <view class="eater-title">
+                    <text class="eater-name">{{item.name}}</text>
+                    <text class="tag tag-ok">{{item.storage}}</text>
+                </view>
+                <button class="danger-btn remove-btn" size="mini" data-id="{{item.id}}" bindtap="remove">清掉</button>
+            </view>
+
+            <view class="eater-bottom">
+                <text class="eater-expiry {{item.expiringSoon ? 'expiry-warn' : ''}}">{{item.expiryText}}</text>
+                <view class="stepper">
+                    <view class="step-btn" data-id="{{item.id}}" data-delta="-1" bindtap="adjust">−</view>
+                    <view class="qty-value" data-id="{{item.id}}" bindtap="openEdit">{{item.quantity}}</view>
+                    <view class="step-btn" data-id="{{item.id}}" data-delta="1" bindtap="adjust">＋</view>
+                </view>
+            </view>
+            <text class="tiny qty-unit">{{item.unit}} · 点数字可手动输入</text>
+        </view>
+    </view>
+
+    <view class="card empty-state" wx:else>
+        <view class="empty-mark">空</view>
+        <text class="empty-title">冰箱空空如也</text>
+        <text class="empty-desc">让补给官补货，或恢复演示数据继续体验。</text>
+    </view>
+
+    <button class="ghost-btn reset-btn" bindtap="resetDemo">恢复演示数据</button>
+
+    <view class="modal-mask" wx:if="{{showEdit}}" bindtap="closeEdit">
+        <view class="edit-sheet" catchtap="noop">
+            <view class="sheet-head">
+                <text class="sheet-title">修改「{{editing.name}}」数量</text>
+                <text class="sheet-close" catchtap="closeEdit">×</text>
+            </view>
+            <text class="tiny sheet-hint">当前库存 {{editing.quantity}} {{editing.unit}}</text>
+            <input class="edit-input" type="number" value="{{editValue}}" bindinput="onEditInput" placeholder="输入新的数量" />
+            <button class="primary-btn edit-submit" bindtap="saveEdit">保存数量</button>
+        </view>
+    </view>
+</view>
