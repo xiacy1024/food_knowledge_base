@@ -1,8 +1,17 @@
 <view class="page chef-page">
-    <view class="page-head">
-        <text class="page-eyebrow">掌勺人 · 原「厨师」</text>
-        <text class="page-title">看看还能做什么</text>
-        <text class="page-sub">按类别与类型挑选食材，点「查看知识库」即可了解做法、搭配和保存方法。</text>
+    <view class="role-list">
+        <view class="role-inline role-green">
+            <view class="role-icon">烹</view>
+            <view class="role-body">
+                <view class="role-name-row">
+                    <text class="role-name">掌勺人</text>
+                    <text class="role-sep">·</text>
+                    <text class="role-duty">做菜</text>
+                </view>
+                <text class="role-desc">看看冰箱还剩啥，点一下就问知识库</text>
+                <text class="role-origin"><text class="role-tag">🍳</text>开火咯！</text>
+            </view>
+        </view>
     </view>
 
     <!-- 顶部分类目录 -->

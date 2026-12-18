@@ -1,3 +1,171 @@
+.section-head {
+    display: flex;
+    margin-top: 40rpx;
+    margin-bottom: 20rpx;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.section-head .section-title {
+    color: #a0988d;
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.section-head-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.title-icon {
+    margin-left: 12rpx;
+    color: #a0988d;
+    font-size: 36rpx;
+}
+
+.section-head-right {
+    display: flex;
+    align-items: center;
+}
+
+.section-arrow {
+    width: 0;
+    height: 0;
+    margin-left: 10rpx;
+    border-left: 8rpx solid transparent;
+    border-right: 8rpx solid transparent;
+    border-top: 10rpx solid #a0988d;
+}
+
+.role-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.role-inline {
+    display: flex;
+    box-sizing: border-box;
+    margin-bottom: 28rpx;
+    align-items: center;
+}
+
+.role-icon {
+    display: flex;
+    width: 108rpx;
+    height: 108rpx;
+    flex-shrink: 0;
+    align-items: center;
+    border-radius: 28rpx;
+    font-size: 44rpx;
+    font-weight: 700;
+    justify-content: center;
+}
+
+.role-purple .role-icon {
+    background: #f3eefb;
+    color: #7a4fb5;
+}
+
+.role-orange .role-icon {
+    background: #fff0e6;
+    color: #d15f24;
+}
+
+.role-green .role-icon {
+    background: #eaf5ee;
+    color: #3b7a55;
+}
+
+.role-blue .role-icon {
+    background: #eaf0fb;
+    color: #4668ad;
+}
+
+.role-body {
+    display: flex;
+    margin-left: 24rpx;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.role-name-row {
+    display: flex;
+    align-items: baseline;
+}
+
+.role-name {
+    color: #a0988d;
+    font-size: 24rpx;
+    font-weight: 500;
+}
+
+.role-sep {
+    margin: 0 8rpx;
+    color: #b6ada1;
+    font-size: 24rpx;
+}
+
+.role-duty {
+    color: #a0988d;
+    font-size: 24rpx;
+    font-weight: 500;
+}
+
+.role-desc {
+    margin-top: 8rpx;
+    color: #262320;
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.role-origin {
+    display: inline-block;
+    margin-top: 16rpx;
+    padding: 6rpx 16rpx;
+    align-self: flex-start;
+    border-radius: 999rpx;
+    font-size: 22rpx;
+    font-weight: 500;
+}
+
+.role-tag {
+    margin-right: 6rpx;
+    font-size: 22rpx;
+}
+
+.role-purple .role-name,
+.role-purple .role-duty {
+    color: #7a4fb5;
+}
+
+.role-purple .role-origin {
+    background: #f3eefb;
+    color: #7a4fb5;
+}
+
+.role-orange .role-name,
+.role-orange .role-duty {
+    color: #d15f24;
+}
+
+.role-orange .role-origin {
+    background: #fff0e6;
+    color: #d15f24;
+}
+
+.role-green .role-name,
+.role-green .role-duty {
+    color: #3b7a55;
+}
+
+.role-green .role-origin {
+    background: #eaf5ee;
+    color: #3b7a55;
+}
+
 .page-head {
     display: flex;
     flex-direction: column;

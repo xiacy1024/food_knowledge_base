@@ -1,9 +1,19 @@
 <view class="page supplier-page">
-    <view class="page-head">
-        <text class="page-eyebrow">补给官 · 食材与知识库</text>
-        <text class="page-title">把食材补进家里</text>
-        <text class="page-sub">上传清单解析食材，逐项编辑类别与类型，并关联对应的食品知识库。</text>
+    <view class="role-list">
+        <view class="role-inline role-orange">
+            <view class="role-icon">补</view>
+            <view class="role-body">
+                <view class="role-name-row">
+                    <text class="role-name">补给官</text>
+                    <text class="role-sep">·</text>
+                    <text class="role-duty">采购</text>
+                </view>
+                <text class="role-desc">新买的食材清单传上来，库存更新啦</text>
+                <text class="role-origin"><text class="role-tag">📦</text>加菜啦加菜啦</text>
+            </view>
+        </view>
     </view>
+
 
     <view class="action-grid">
         <view class="action-item action-green" bindtap="chooseFoodFile">
