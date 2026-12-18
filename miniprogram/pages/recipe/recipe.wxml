@@ -1,7 +1,6 @@
 <view class="page recipe-page">
     <view class="role-list">
-        <view class="role-inline role-purple">
-            <view class="role-icon">谱</view>
+        <view class="role-inline">
             <view class="role-body">
                 <view class="role-name-row">
                     <text class="role-name">掌谱人</text>

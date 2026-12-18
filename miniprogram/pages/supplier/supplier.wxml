@@ -1,7 +1,6 @@
 <view class="page supplier-page">
     <view class="role-list">
-        <view class="role-inline role-orange">
-            <view class="role-icon">补</view>
+        <view class="role-inline">
             <view class="role-body">
                 <view class="role-name-row">
                     <text class="role-name">补给官</text>
