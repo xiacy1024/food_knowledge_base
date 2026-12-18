@@ -169,7 +169,10 @@
                     <text class="detail-label">注意事项</text>
                     <text class="detail-long">{{detail.precaution || '—'}}</text>
                 </view>
+                <view class="qa-pin" catchtap="goQA">问问「{{detail.name}}」 ›</view>
             </scroll-view>
         </view>
     </view>
+
+    <qa-sheet show="{{showQA}}" context="{{qaContext}}" bind:close="closeQA" />
 </view>

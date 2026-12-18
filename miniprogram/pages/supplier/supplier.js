@@ -74,7 +74,9 @@ Page({
         kbDetail: null,
         saving: false,
         savingItems: false,
-        savingParsed: false
+        savingParsed: false,
+        showQA: false,
+        qaContext: ''
     },
 
     noop() {},
@@ -430,5 +432,15 @@ Page({
             console.error('[supplier] 解析结果入库失败', err);
             wx.showToast({ title: '入库失败', icon: 'none' });
         });
+    },
+
+    goQA(event) {
+        const index = event.currentTarget.dataset.index;
+        const food = this.data.foodItems[index];
+        this.setData({ qaContext: (food && food.name) || '', showQA: true });
+    },
+
+    closeQA() {
+        this.setData({ showQA: false });
     }
 });

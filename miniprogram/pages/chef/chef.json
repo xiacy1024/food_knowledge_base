@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "掌勺人 · 食材问答",
-  "usingComponents": {}
+  "usingComponents": {
+    "qa-sheet": "/components/qa-sheet/qa-sheet"
+  }
 }

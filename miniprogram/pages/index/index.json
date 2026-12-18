@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "家里有啥",
-  "usingComponents": {}
+  "usingComponents": {
+    "qa-sheet": "/components/qa-sheet/qa-sheet"
+  }
 }

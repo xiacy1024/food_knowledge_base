@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "补给官 · 录入食材",
-  "usingComponents": {}
+  "usingComponents": {
+    "qa-sheet": "/components/qa-sheet/qa-sheet"
+  }
 }

@@ -10,30 +10,31 @@
     <view class="hero-card">
         <view class="hero-head">
             <text class="hero-label">今日库存</text>
-            <text class="hero-badge">本地 Mock 数据</text>
+            <view class="hero-icons">
+                <text class="hero-icon hero-icon-triline">☷</text><!-- 三线 -->
+            </view>
         </view>
         <view class="hero-stats">
-            <view class="stat">
-                <text class="stat-num">{{stats.total}}</text>
-                <text class="stat-label">种食材</text>
-            </view>
-            <view class="stat-divider"></view>
-            <view class="stat">
-                <text class="stat-num">{{stats.low}}</text>
-                <text class="stat-label">库存偏少</text>
-            </view>
-            <view class="stat-divider"></view>
-            <view class="stat">
-                <text class="stat-num">{{stats.expiring}}</text>
-                <text class="stat-label">快到期</text>
-            </view>
+            <block wx:for="{{stats}}" wx:key="name">
+                <view class="stat">
+                    <text class="stat-label">{{item.name}}</text>
+                    <text class="stat-num">{{item.count}}</text>
+                </view>
+                <view wx:if="{{index % 3 !== 2 && index < stats.length - 1}}" class="stat-divider"></view>
+            </block>
         </view>
-        <text class="hero-tip">选一个角色，开始今天的事</text>
     </view>
 
     <view class="section-head">
-        <text class="section-title">选择角色</text>
-        <text class="muted">随时可以切换</text>
+        <view class="section-head-left">
+            <text class="section-title">选一个角色，今天就这么吃</text>
+            <text class="title-icon">😋</text><!-- 馋嘴 -->
+
+        </view>
+        <view class="section-head-right">
+            <text class="muted">随时可以切换</text>
+            <view class="section-arrow"></view>
+        </view>
     </view>
 
     <view class="role-list">
@@ -42,13 +43,17 @@
             <view class="role-body">
                 <view class="role-name-row">
                     <text class="role-name">{{item.name}}</text>
-                    <text class="role-origin">原「{{item.origin}}」</text>
+                    <text class="role-duty" wx:if="{{item.key === 'recipe'}}">菜谱</text>
+                    <text class="role-duty" wx:if="{{item.key === 'supplier'}}">采购</text>
+                    <text class="role-duty" wx:if="{{item.key === 'chef'}}">做菜</text>
                 </view>
                 <text class="role-desc">{{item.desc}}</text>
             </view>
-            <text class="role-arrow">›</text>
+            <text class="role-origin"><text class="role-tag" wx:if="{{item.key === 'recipe'}}">📖</text><text class="role-tag" wx:if="{{item.key === 'supplier'}}">📦</text><text class="role-tag" wx:if="{{item.key === 'chef'}}">🍳</text>{{item.origin}}</text>
         </view>
     </view>
 
-    <view class="footer-note">知识库接口已预留，后端接入后即可返回真实答案</view>
+    <view class="qa-pin qa-pin-header" bindtap="goQA"><text class="qa-pin-icon">❓</text>问问知识库 ›</view>
+
+    <qa-sheet show="{{showQA}}" bind:close="closeQA" />
 </view>

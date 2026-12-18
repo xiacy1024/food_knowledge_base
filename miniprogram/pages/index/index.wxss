@@ -27,6 +27,7 @@
 }
 
 .brand-name {
+    color: #dd6b35;
     font-size: 36rpx;
     font-weight: 700;
 }
@@ -53,9 +54,28 @@
 }
 
 .hero-label {
-    font-size: 26rpx;
-    font-weight: 600;
+    color: #f6c177;
+    font-size: 34rpx;
+    font-weight: 700;
+    opacity: 1;
+}
+
+.hero-icons {
+    display: flex;
+    align-items: center;
+}
+
+.hero-icon {
+    margin-left: 12rpx;
+    color: #f6c177;
+    font-size: 34rpx;
+    line-height: 1;
     opacity: 0.9;
+}
+
+.hero-icon-triline {
+    position: relative;
+    left: -24rpx;
 }
 
 .hero-badge {
@@ -70,38 +90,46 @@
     display: flex;
     margin-top: 28rpx;
     align-items: center;
+    flex-wrap: wrap;
+    row-gap: 24rpx;
 }
 
 .stat {
     display: flex;
     min-width: 150rpx;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: baseline;
 }
 
 .stat-num {
-    font-size: 52rpx;
+    order: 1;
+    margin-left: 10rpx;
+    color: #fff1d6; /*fff1d6*/
+    font-size: 38rpx;
     font-weight: 700;
     line-height: 1.1;
 }
 
 .stat-label {
-    margin-top: 8rpx;
-    font-size: 22rpx;
-    opacity: 0.72;
+    order: 0;
+    color: #a9c4b2;
+    font-size: 32rpx;
+    font-weight: 600;
+    opacity: 1;
 }
 
 .stat-divider {
     width: 2rpx;
-    height: 56rpx;
+    height: 64rpx;
     margin-right: 24rpx;
     background: rgba(255, 255, 255, 0.18);
 }
 
 .hero-tip {
-    display: block;
-    margin-top: 28rpx;
-    font-size: 23rpx;
-    opacity: 0.75;
+    margin-left: 14rpx;
+    color: #a0988d;
+    font-size: 21rpx;
+    opacity: 1;
 }
 
 .section-head {
@@ -112,12 +140,45 @@
     justify-content: space-between;
 }
 
+.section-head .section-title {
+    color: #a0988d;
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.section-head-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.title-icon {
+    margin-left: 12rpx;
+    color: #a0988d;
+    font-size: 36rpx;
+}
+
+.section-head-right {
+    display: flex;
+    align-items: center;
+}
+
+.section-arrow {
+    width: 0;
+    height: 0;
+    margin-left: 10rpx;
+    border-left: 8rpx solid transparent;
+    border-right: 8rpx solid transparent;
+    border-top: 10rpx solid #a0988d;
+}
+
 .role-list {
     display: flex;
     flex-direction: column;
 }
 
 .role-card {
+    position: relative;
     display: flex;
     box-sizing: border-box;
     margin-bottom: 18rpx;
@@ -163,6 +224,7 @@
 .role-body {
     display: flex;
     margin-left: 22rpx;
+    min-width: 0;
     flex: 1;
     flex-direction: column;
 }
@@ -173,21 +235,79 @@
 }
 
 .role-name {
+    color: #6b4a2f;
     font-size: 32rpx;
     font-weight: 700;
 }
 
-.role-origin {
-    margin-left: 14rpx;
+.role-duty {
+    margin-left: 12rpx;
+    padding: 4rpx 14rpx;
+    border-radius: 999rpx;
+    background: #f3efe9;
     color: #a0988d;
-    font-size: 21rpx;
+    font-size: 20rpx;
+    font-weight: 500;
+}
+
+.role-tag {
+    margin-right: 6rpx;
+    font-size: 22rpx;
+}
+
+.role-origin {
+    position: absolute;
+    top: 12rpx;
+    right: 24rpx;
+    padding: 4rpx 12rpx;
+    border-radius: 999rpx;
+    background: #fff3e8;
+    color: #d98245;
+    font-size: 22rpx;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.origin-dot {
+    margin-right: 6rpx;
+}
+
+.qa-pin-header {
+    margin-left: 24rpx;
+    padding: 12rpx 24rpx;
+    background: #fff3e8;
+    color: #d98245;
+    font-size: 28rpx;
+    font-weight: 500;
+}
+
+@keyframes qa-pin-breathe {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.25);
+        opacity: 0.55;
+    }
+}
+
+.qa-pin-icon {
+    display: inline-block;
+    margin-right: 8rpx;
+    font-size: 30rpx;
+    animation: qa-pin-breathe 1.4s ease-in-out infinite;
 }
 
 .role-desc {
-    margin-top: 10rpx;
+    margin-top: 2rpx;
+    overflow: hidden;
     color: #776e63;
-    font-size: 23rpx;
+    font-size: 24rpx;
     line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .role-arrow {
@@ -202,3 +322,4 @@
     font-size: 21rpx;
     text-align: center;
 }
+

@@ -1,0 +1,36 @@
+<view class="qa-mask" wx:if="{{show}}" bindtap="close">
+    <view class="qa-sheet" catchtap="noop">
+        <view class="qa-sheet-head">
+            <view class="qa-sheet-icon">问</view>
+            <view class="qa-sheet-titles">
+                <text class="qa-sheet-title">智能问答</text>
+                <text class="qa-sheet-sub" wx:if="{{context}}">关于「{{context}}」，有啥想问的</text>
+                <text class="qa-sheet-sub" wx:else>今天做啥吃，直接问知识库</text>
+            </view>
+            <text class="qa-sheet-close" catchtap="close">×</text>
+        </view>
+
+        <view class="qa-quick-block">
+            <text class="qa-quick-label">试试这样问</text>
+            <view class="qa-quick-list">
+                <text class="qa-quick-chip" wx:for="{{quickQuestions}}" wx:key="*this"
+                      data-question="{{item}}" bindtap="useQuick">{{item}}</text>
+            </view>
+        </view>
+
+        <input class="qa-input" value="{{question}}" bindinput="onQuestionInput"
+               placeholder="输入你的问题…" confirm-type="send" bindconfirm="ask" />
+
+        <button class="qa-submit" loading="{{asking}}" disabled="{{asking}}" bindtap="ask">
+            {{asking ? '知识库检索中…' : '问知识库'}}
+        </button>
+
+        <view class="qa-answer" wx:if="{{answer}}">
+            <view class="qa-answer-head">
+                <text class="qa-answer-label">知识库回答</text>
+                <text class="qa-answer-tag">演示回答</text>
+            </view>
+            <text class="qa-answer-text">{{answer}}</text>
+        </view>
+    </view>
+</view>

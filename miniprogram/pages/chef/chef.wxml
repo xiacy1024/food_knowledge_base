@@ -87,6 +87,7 @@
                     <text class="detail-label">推荐做法</text>
                     <text class="detail-long">{{kbDetail.recommended_recipe || '—'}}</text>
                 </view>
+                <view class="qa-pin" catchtap="goQA">问问「{{kbDetail.name}}」 ›</view>
             </scroll-view>
         </view>
     </view>
@@ -116,4 +117,6 @@
             </view>
         </view>
     </view>
+
+    <qa-sheet show="{{showQA}}" context="{{qaContext}}" bind:close="closeQA" />
 </view>

@@ -16,7 +16,9 @@ Page({
         showModal: false,
         question: '',
         answer: '',
-        asking: false
+        asking: false,
+        showQA: false,
+        qaContext: ''
     },
 
     onLoad() {
@@ -167,5 +169,14 @@ Page({
             }
             self.setData({ asking: false, answer: result.data.answer });
         });
+    },
+
+    goQA() {
+        const name = this.data.kbDetail && this.data.kbDetail.name;
+        this.setData({ qaContext: name || '', showQA: true });
+    },
+
+    closeQA() {
+        this.setData({ showQA: false });
     }
 });

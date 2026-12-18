@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "掌谱人 · 菜品知识库",
-  "usingComponents": {}
+  "usingComponents": {
+    "qa-sheet": "/components/qa-sheet/qa-sheet"
+  }
 }

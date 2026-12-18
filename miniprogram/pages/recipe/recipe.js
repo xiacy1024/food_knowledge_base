@@ -28,7 +28,9 @@ Page({
         form: blankForm(),
         parsedDrafts: [],
         detail: null,
-        saving: false
+        saving: false,
+        showQA: false,
+        qaContext: ''
     },
 
     onLoad() {
@@ -139,5 +141,14 @@ Page({
         const result = this.data.dishes[index];   
         this.setData({ detail: result, panel: 'detail' });
     },
+
+    goQA() {
+        const dish = this.data.detail;
+        this.setData({ qaContext: (dish && dish.name) || '', showQA: true });
+    },
+
+    closeQA() {
+        this.setData({ showQA: false });
+    }
 
 });

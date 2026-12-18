@@ -55,8 +55,26 @@ button {
 }
 
 .tag-ok {
-    background: #eaf5ee;
-    color: #3b7a55;
+  background: #eaf5ee;
+  color: #3b7a55;
+}
+
+.qa-pin {
+  display: inline-flex;
+  box-sizing: border-box;
+  margin-top: 20rpx;
+  padding: 12rpx 24rpx;
+  align-items: center;
+  border-radius: 999rpx;
+  background: #efe9df;
+  color: #4a443d;
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.qa-pin::after {
+  border: none;
 }
 
 .primary-btn {
