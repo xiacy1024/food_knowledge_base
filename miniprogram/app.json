@@ -3,8 +3,7 @@
     "pages/index/index",
     "pages/recipe/recipe",
     "pages/supplier/supplier",
-    "pages/chef/chef",
-    "pages/eater/eater"
+    "pages/chef/chef"
   ],
   "window": {
     "navigationBarTitleText": "家里有啥",

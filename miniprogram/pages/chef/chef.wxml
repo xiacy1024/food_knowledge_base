@@ -2,7 +2,7 @@
     <view class="page-head">
         <text class="page-eyebrow">掌勺人 · 原「厨师」</text>
         <text class="page-title">看看还能做什么</text>
-        <text class="page-sub">每种食材都有自己的知识库，点「问一问」就能查做法、搭配和保存方法。</text>
+        <text class="page-sub">按类别与类型挑选食材，点「查看知识库」即可了解做法、搭配和保存方法。</text>
     </view>
 
     <!-- 顶部分类目录 -->
@@ -11,32 +11,84 @@
         <view class="category-tab {{activeCategory === item ? 'tab-active' : ''}}"
               wx:for="{{categories}}" wx:key="*this"
               data-category="{{item}}" bindtap="switchCategory">{{item}}</view>
-        </view>   
+        </view>
       </scroll-view>
 
-    <view class="summary-bar">
-        <text class="summary-text">可用食材 {{items.length}} 种</text>
-        <text class="summary-note">知识库由 Mock 接口返回</text>
+    <!-- 食材类型多选 -->
+    <view class="type-filter">
+        <text class="type-filter-label">食材类型（可多选）</text>
+        <checkbox-group class="type-checkbox-group" bindchange="onTypeChange">
+            <label class="type-checkbox-item" wx:for="{{itemTypes}}" wx:key="name">
+                <checkbox value="{{item.name}}" checked="{{item.checked}}" color="#3b7a55" />
+                <text class="type-checkbox-text">{{item.name}}</text>
+            </label>
+        </checkbox-group>
     </view>
 
-    <view class="chef-list" wx:if="{{items.length > 0}}">
-        <view class="card chef-item" wx:for="{{items}}" wx:key="id">
+    <view class="summary-bar">
+        <text class="summary-text">可用食材 {{visibleItems.length}} 种</text>
+        <text class="summary-note">知识库来自 Mock 接口</text>
+    </view>
+
+    <view class="chef-list" wx:if="{{visibleItems.length > 0}}">
+        <view class="card chef-item" wx:for="{{visibleItems}}" wx:key="id">
             <view class="chef-top">
                 <view class="chef-title-wrap">
                     <text class="chef-name">{{item.name}}</text>
-                    <text class="tag tag-ok">{{item.storage}}</text>
                 </view>
-                <text class="chef-qty">{{item.quantityText}}</text>
+                <text class="chef-qty">{{item.quantity || '—'}}</text>
             </view>
-            <text class="chef-expiry {{item.expiringSoon ? 'expiry-warn' : ''}}">{{item.expiryText}}</text>
-            <button class="ask-btn" size="mini" data-id="{{item.id}}" bindtap="openAsk">问一问</button>
+            <view class="chef-meta">
+                <text class="chef-type">类型：{{item.item_type || '—'}}</text>
+                <button class="kb-btn {{item.knowledge_id ? 'kb-yes' : 'kb-no'}}"
+                        size="mini" data-knowledge-id="{{item.knowledge_id}}"
+                        bindtap="openKnowledge">
+                    {{item.knowledge_id ? '有知识库' : '无知识库'}}
+                </button>
+            </view>
         </view>
     </view>
 
     <view class="card empty-state" wx:else>
         <view class="empty-mark">空</view>
-        <text class="empty-title">没有可用食材</text>
-        <text class="empty-desc">让补给官先录入一些食材吧。</text>
+        <text class="empty-title">没有符合条件的食材</text>
+        <text class="empty-desc">换个类别或食材类型试试吧。</text>
+    </view>
+
+    <!-- 知识库详情（只读） -->
+    <view class="modal-mask" wx:if="{{kbDetail}}" bindtap="closeKnowledgeDetail">
+        <view class="editor-sheet" catchtap="noop">
+            <view class="sheet-head">
+                <text class="sheet-title">{{kbDetail.name}}</text>
+                <text class="sheet-close" catchtap="closeKnowledgeDetail">×</text>
+            </view>
+            <scroll-view class="sheet-scroll" scroll-y>
+                <view class="detail-row">
+                    <text class="detail-label">类别</text>
+                    <text class="detail-value">{{kbDetail.ingredient_category || '—'}}</text>
+                </view>
+                <view class="detail-row">
+                    <text class="detail-label">类型</text>
+                    <text class="detail-value">{{kbDetail.item_type || '—'}}</text>
+                </view>
+                <view class="detail-row">
+                    <text class="detail-label">数量</text>
+                    <text class="detail-value">{{kbDetail.quantity || '—'}}</text>
+                </view>
+                <view class="detail-block">
+                    <text class="detail-label">食材特点</text>
+                    <text class="detail-long">{{kbDetail.ingredient_feature || '—'}}</text>
+                </view>
+                <view class="detail-block">
+                    <text class="detail-label">描述</text>
+                    <text class="detail-long">{{kbDetail.description || '—'}}</text>
+                </view>
+                <view class="detail-block">
+                    <text class="detail-label">推荐做法</text>
+                    <text class="detail-long">{{kbDetail.recommended_recipe || '—'}}</text>
+                </view>
+            </scroll-view>
+        </view>
     </view>
 
     <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeAsk">

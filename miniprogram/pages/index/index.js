@@ -29,15 +29,6 @@ Page({
                 theme: 'green',
                 desc: '看看还剩什么，点一下就向食材知识库提问。',
                 path: '/pages/chef/chef'
-            },
-            {
-                key: 'eater',
-                name: '干饭人',
-                origin: '吃货',
-                short: '品',
-                theme: 'blue',
-                desc: '吃了就更新，随手改数量或清理食材。',
-                path: '/pages/eater/eater'
             }
         ],
         stats: { total: 0, low: 0, expiring: 0 }

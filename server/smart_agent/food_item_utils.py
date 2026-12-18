@@ -30,6 +30,7 @@ def extract_food_item_info(text_list):
         name: str = Field(description = "食物名称")
         category: str = Field(description = "食品类别")
         type: str = Field(description = "食品类型")
+        quantity: str = Field(description = "食品数量")
 
     class FoodItemListOutput(BaseModel):
         items: list[FoodItemOutput]

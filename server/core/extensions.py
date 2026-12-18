@@ -75,22 +75,28 @@ def upload_food_item_file():
         return fail(err, 400, 400)
 
     food_item_list = extract_food_item_info(text)["items"]
+    print(food_item_list)
+    print("---------------------------------------------")
     return ok(food_item_list)
 
 @app.route('/api/get_food_item_knowledge', methods=['GET'])
 def get_food_item_knowledge():
+    knowledge_id = request.args.get('knowledge_id', type=int)
+    print(knowledge_id)
     select_sql = "select * from food_item_knowledge"
-    rows = execute_sql(select_sql)
+    if knowledge_id:
+        rows = execute_sql(select_sql + " where id = ?", (knowledge_id,))
+    else:
+        rows = execute_sql(select_sql)
     result = [dict(row) for row in rows]
     return ok(result)
 
 @app.route('/api/add_food_item_list', methods=['POST'])
 def add_food_item_list():
     food_item_list = request.get_json(silent=True) or []
-    insert_sql = """ insert into food_item ( name, item_type, ingredient_category, knowledge_id )
-      values(?, ?, ?, ?)"""
-    params = [ (item["name"], item["category"], item["type"], item["knowledge_id"]) for item in food_item_list]
-    print(params)
+    insert_sql = """ insert into food_item ( name, ingredient_category, item_type, quantity, knowledge_id )
+      values(?, ?, ?, ?, ?)"""
+    params = [ (item["name"], item["category"], item["type"], item["quantity"], item["knowledge_id"]) for item in food_item_list]
     result = insert_data_by_sql(insert_sql, params)
     return ok(result)
 
@@ -129,4 +135,10 @@ def add_food_item_knowledge():
 
     return ok(result)
 
+@app.route('/api/get_food_item', methods=['GET'])
+def get_food_item():
+    select_sql = "select * from food_item"
+    rows = execute_sql(select_sql)
+    result = [dict(row) for row in rows]
+    return ok(result)
 

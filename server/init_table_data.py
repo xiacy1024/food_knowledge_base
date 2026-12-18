@@ -12,6 +12,11 @@ def create_table():
     for create_sql in [create_recipe_table, create_food_item_table, create_food_item_knowledge_table]:
         execute_sql(create_sql)
 
+def init_food_item_data():
+    insert_sql = "insert into food_item(name, ingredient_category, item_type, quantity, knowledge_id) values (?,?,?,?,?)"
+    params = [ ('童子鸡', '鸡肉', '生食', None, 1), ('老母鸡', '鸡肉', '生食', None, 2), ('鸡腿块', '鸡肉', '生食', None, 3)]
+    insert_data_by_sql(insert_sql, params)
+
 def extract_recipe():
     from server.smart_agent.recipe_utils import recipe_info_extract
     recipe_name_dic = {
@@ -71,8 +76,9 @@ def extract_food_item():
 
 if __name__ == '__main__':
     create_table()
+    init_food_item_data()
     # extract_recipe()
-    extract_food_item()
+    # extract_food_item()
 
 
 # info_extract_food()

@@ -13,8 +13,6 @@ function optionIndex(options, value) {
     return idx >= 0 ? idx : Math.max(options.length - 1, 0);
 }
 
-// 统一把类型映射成 FOOD_TYPES 中的标准值：
-// 食品清单返回「生食/半成品/熟食/其它」字符串；知识库 item_type 是 1/2/3（1=生食 2=半成品 3=熟食）。
 function toFoodType(value) {
     const text = trim(value);
     if (/^\d+$/.test(text)) {
@@ -217,6 +215,7 @@ Page({
                 name: item.name,
                 category: item.category,
                 type: item.type,
+                quantity: item.quantity || null,
                 knowledge_id: kb && kb.id !== undefined && kb.id !== null ? kb.id : null
             };
         });
@@ -336,7 +335,6 @@ Page({
         wx.showLoading({ title: '正在解析…' });
         Promise.all(paths.map(function (path) { return api.parseImageFile(path); }))
             .then(function (results) {
-                // 每个文件的 parseImageFile 结果是结构化列表（如 [{x, y, text, score}, ...]），按原样拼接成一个列表
                 const textList = [];
                 (results || []).forEach(function (part) {
                     if (Array.isArray(part)) {

@@ -1,13 +1,16 @@
 const store = require('../../utils/ingredient-store');
 const api = require('../../utils/api');
-
-const CATEGORIES = ['鸡肉', '鸭肉', '猪肉', '牛肉', '羊肉', '其它'];
+const { CATEGORIES, FOOD_TYPES } = require('../../utils/utils');
 
 Page({
     data: {
       categories: CATEGORIES,
       activeCategory: '鸡肉',
+      itemTypes: FOOD_TYPES.map(function (name) { return { name: name, checked: true }; }),
+      selectedTypes: FOOD_TYPES.slice(),
         items: [],
+        visibleItems: [],
+        kbDetail: null,
         quickQuestions: ['怎么做才好吃？', '能保存多久？', '适合搭配什么？'],
         selected: null,
         showModal: false,
@@ -16,16 +19,54 @@ Page({
         asking: false
     },
 
+    onLoad() {
+        console.log('[chef][诊断] onLoad 触发');
+        this.refresh();
+        this._loaded = true;
+    },
+
     onShow() {
+        // 首次打开由 onLoad 加载，跳过一次避免重复请求；之后切回页面再刷新
+        if (this._loaded) {
+            this._loaded = false;
+            return;
+        }
         this.refresh();
     },
 
     refresh() {
-        const result = store.list();
-        const items = (result.data || []).filter(function (item) {
-            return item.quantity > 0;
+        const self = this;
+        console.log('[chef][诊断] 准备调用 api.getFoodItem');
+        api.getFoodItem().then(function (result) {
+            const raw = Array.isArray(result) ? result : (result && Array.isArray(result.data) ? result.data : []);
+            console.log('[chef][诊断] 请求返回，条数=', (raw || []).length);
+            const items = (raw || []).map(function (item) {
+                return {
+                    id: item.id,
+                    name: item.name || '',
+                    ingredient_category: item.ingredient_category || '',
+                    item_type: item.item_type || '',
+                    quantity: item.quantity || '',
+                    knowledge_id: item.knowledge_id || ''
+                };
+            });
+            self.setData({ items: items }, self.applyFilter);
+        }).catch(function (err) {
+            console.error('[chef][诊断] 请求失败', err);
+            wx.showToast({ title: '接口请求失败', icon: 'none' });
+            self.setData({ items: [] }, self.applyFilter);
         });
-        this.setData({ items: items });
+    },
+
+    applyFilter() {
+        const activeCategory = this.data.activeCategory;
+        const selectedTypes = this.data.selectedTypes || [];
+        const items = this.data.items.filter(function (item) {
+            const matchCategory = item.ingredient_category === activeCategory;
+            const matchType = selectedTypes.length === 0 || selectedTypes.indexOf(item.item_type) >= 0;
+            return matchCategory && matchType;
+        });
+        this.setData({ visibleItems: items });
     },
 
     /*
@@ -35,8 +76,52 @@ Page({
   },*/
 
   switchCategory(event) {
-      this.setData({ activeCategory: event.currentTarget.dataset.category }, this.refresh);
+      this.setData({ activeCategory: event.currentTarget.dataset.category }, this.applyFilter);
   },
+
+  onTypeChange(event) {
+      const values = event.detail.value || [];
+      const itemTypes = this.data.itemTypes.map(function (option) {
+          return { name: option.name, checked: values.indexOf(option.name) >= 0 };
+      });
+      this.setData({ itemTypes: itemTypes, selectedTypes: values }, this.applyFilter);
+  },
+
+  openKnowledge(event) {
+      const knowledgeId = event.currentTarget.dataset.knowledgeId;
+      if (!knowledgeId) {
+          wx.showToast({ title: '该食材暂无对应知识库', icon: 'none' });
+          return;
+      }
+      const self = this;
+      api.getFoodItemKnowledge(knowledgeId).then(function (result) {
+          const raw = Array.isArray(result) ? result : (result && Array.isArray(result.data) ? result.data : []);
+          const detail = raw && raw.length ? raw[0] : null;
+          if (!detail) {
+              wx.showToast({ title: '暂无知识库信息', icon: 'none' });
+              return;
+          }
+          self.setData({
+              kbDetail: {
+                  name: detail.name || '',
+                  ingredient_category: detail.ingredient_category || '',
+                  item_type: detail.item_type || '',
+                  quantity: detail.quantity || '',
+                  ingredient_feature: detail.ingredient_feature || '',
+                  description: detail.description || '',
+                  recommended_recipe: detail.recommended_recipe || ''
+              }
+          });
+      }).catch(function (err) {
+          console.error('[chef] 加载知识库详情失败', err);
+          wx.showToast({ title: '知识库加载失败', icon: 'none' });
+      });
+  },
+
+  closeKnowledgeDetail() {
+      this.setData({ kbDetail: null });
+  },
+
     openAsk(event) {
         const result = store.get(event.currentTarget.dataset.id);
         if (result.error) {

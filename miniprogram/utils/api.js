@@ -12,7 +12,8 @@ const ENDPOINTS = {
   parseImageFile: '/parse_image_file',
   extractFoodItemKnowledge: '/extract_food_item_knowledge',
   addFoodItemKnowledge: '/add_food_item_knowledge',
-  addFoodItemList: '/add_food_item_list'
+  addFoodItemList: '/add_food_item_list',
+  getFoodItem: '/get_food_item'
 }
 
 function errorText(res) {
@@ -90,9 +91,14 @@ module.exports = {
   uploadRecipeFile: function (filePath, extra) {
     return uploadFile(ENDPOINTS.uploadRecipeFile, filePath, extra);
   },
-  // 获取全部食品知识库列表：[{ id, name, ingredient_category, item_type, ... }]
-  getFoodItemKnowledge: function () {
-    return requestJson(ENDPOINTS.getFoodItemKnowledge, 'GET')
+  // 获取食品知识库列表：[{ id, name, ingredient_category, item_type, ... }]
+  // 不传参：返回全部知识库（保持原有行为）
+  // 传 knowledge_id：返回该 knowledge_id 对应的知识库（列表）
+  getFoodItemKnowledge: function (knowledgeId) {
+    if (knowledgeId === undefined || knowledgeId === null || knowledgeId === '') {
+      return requestJson(ENDPOINTS.getFoodItemKnowledge, 'GET');
+    }
+    return requestJson(ENDPOINTS.getFoodItemKnowledge + '?knowledge_id=' + encodeURIComponent(knowledgeId), 'GET');
   },
   uploadFoodItemFile: function (filePath) {
     return uploadFile(ENDPOINTS.uploadFoodItemFile, filePath);
@@ -112,7 +118,11 @@ module.exports = {
   },
   // 入库：data 为食品条目数组，每个元素含 name / category / type / knowledge_id。
   addFoodItemList: function (data) {
+    console.log(data)
     return requestJson(ENDPOINTS.addFoodItemList, 'POST', data);
+  },
+  getFoodItem: function(){
+    return requestJson(ENDPOINTS.getFoodItem, 'GET')
   }
 }
 
@@ -122,24 +132,6 @@ module.exports = {
 // 页面只依赖 { data, error } 结构，不需要改动。
 
 const ENDPOINT_TEMPLATE = '/api/knowledge/{ingredientId}/ask';
-
-function getKnowledgeBase(ingredient) {
-    if (!ingredient) return { data: null, error: 'INVALID_INGREDIENT' };
-    const base = ingredient.knowledge || { enabled: false, docCount: 0, endpoint: '', qa: [] };
-    return {
-        data: {
-            ingredientId: ingredient.id,
-            enabled: base.enabled,
-            docCount: base.docCount,
-            endpoint: base.endpoint,
-            askEndpoint: base.askEndpoint || ENDPOINT_TEMPLATE.replace('{ingredientId}', ingredient.id),
-            docs: (base.qa || []).map(function (entry, index) {
-                return { id: 'doc-' + index, title: entry.keys[0] };
-            })
-        },
-        error: null
-    };
-}
 
 function buildAnswer(ingredient, question) {
     const qa = (ingredient.knowledge && ingredient.knowledge.qa) || [];
@@ -181,9 +173,3 @@ function ask(ingredient, question) {
         }, 320);
     });
 }
-/*
-module.exports = {
-    ENDPOINT_TEMPLATE: ENDPOINT_TEMPLATE,
-    getKnowledgeBase: getKnowledgeBase,
-    ask: ask
-};*/

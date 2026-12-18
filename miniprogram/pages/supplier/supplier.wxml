@@ -63,6 +63,12 @@
                         <view class="picker-value">{{item.type}}</view>
                     </picker>
                 </view>
+                
+            </view>
+            <view class="field field-half">
+                <text class="field-label">食材数量</text>
+                <input class="field-input" value="{{item.quantity}}" data-index="{{index}}" data-field="quantity"
+                       bindinput="onFoodInput" placeholder="请输入数量" />
             </view>
 
             

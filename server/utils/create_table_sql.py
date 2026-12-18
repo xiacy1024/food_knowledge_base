@@ -28,8 +28,9 @@ create_food_item_table = """
     create table IF NOT EXISTS food_item(
         id                     INTEGER PRIMARY KEY AUTOINCREMENT,
         name                   text,            --  食物名称
-        item_type              text,            --  生食、半成品、熟食   
         ingredient_category    text,            -- 鸡肉、鸭肉、羊肉、牛肉、猪肉
+        item_type              text,            --  生食、半成品、熟食   
+        quantity              text,            --  食物数量
         knowledge_id           integer          --  food_item_knowledge表中的id
     )
 """
@@ -40,7 +41,7 @@ create_food_item_knowledge_table = """
         id                    INTEGER PRIMARY KEY AUTOINCREMENT,   
         name                  text,  
         ingredient_category   text,    -- 鸡肉、鸭肉、羊肉、牛肉、猪肉
-        item_type             text,    -- 1 食材  2 半成品   3 熟食
+        item_type             text,    -- 食材  半成品  熟食
         ingredient_feature    text,    -- 月龄、品种、部位等
         quantity              text,            --  食物数量
         description           text,    
