@@ -14,11 +14,11 @@
     </view>
 
     <scroll-view class="category-tabs" scroll-x>
-        <view class='theme-purple'>
+        <!--view class='theme-purple'-->
         <view class="category-tab {{activeCategory === item ? 'tab-active' : ''}}"
               wx:for="{{categories}}" wx:key="*this"
               data-category="{{item}}" bindtap="switchCategory">{{item}}</view>
-        </view>
+        <!--/view-->
     </scroll-view>
 
     <view class="catalog-head">
@@ -27,15 +27,17 @@
     </view>
 
     <view class="dish-list" wx:if="{{dishes.length > 0}}">
-        <view class="card dish-item" wx:for="{{dishes}}" wx:key="id">
+        <view class="card dish-item" wx:for="{{dishes}}" wx:key="id" data-index="{{index}}" bindtap="openDetail">
             <view class="dish-top">
-                <text class="dish-name">{{item.name}}</text>
-                <text class="dish-id">#{{item.id}}</text>
+                <view class="dish-title-group">
+                    <text class="dish-name">{{item.name}}</text>
+                    <text class="dish-id">#{{item.id}}</text>
+                </view>
             </view>
-            <view class="dish-tags">
-                <text class="tag tag-ok">{{item.taste || '口味待补'}}</text>
+            <view class="dish-actions">
+                <text class="dish-taste">{{item.taste || '口味待补'}}</text>
+                <view class="qa-pin qa-pin-card" catchtap="askDish" data-id="{{item.id}}"><text class="qa-pin-icon">❓</text>问问知识库 ›</view>
             </view>
-            <button class="detail-btn" size="mini" data-index="{{index}}" bindtap="openDetail">查看详情</button>
         </view>
     </view>
 
@@ -143,7 +145,7 @@
 
     <!-- 详情面板 -->
     <view class="modal-mask" wx:if="{{panel === 'detail'}}" bindtap="closePanel">
-        <view class="editor-sheet" catchtap="noop">
+        <view class="editor-sheet detail-sheet" catchtap="noop">
             <view class="sheet-head">
                 <text class="sheet-title">{{detail.name}}</text>
                 <text class="sheet-close" catchtap="closePanel">×</text>
@@ -177,10 +179,9 @@
                     <text class="detail-label">注意事项</text>
                     <text class="detail-long">{{detail.precaution || '—'}}</text>
                 </view>
-                <view class="qa-pin" catchtap="goQA">问问「{{detail.name}}」 ›</view>
             </scroll-view>
         </view>
     </view>
 
-    <qa-sheet show="{{showQA}}" context="{{qaContext}}" bind:close="closeQA" />
+    <qa-sheet show="{{showQA}}" page="菜谱页" context="{{qaContext}}" currentId="{{currentId}}" currentFoodCategory="{{activeCategory}}" bind:close="closeQA" />
 </view>

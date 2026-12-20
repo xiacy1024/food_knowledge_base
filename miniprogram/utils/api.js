@@ -13,7 +13,8 @@ const ENDPOINTS = {
   extractFoodItemKnowledge: '/extract_food_item_knowledge',
   addFoodItemKnowledge: '/add_food_item_knowledge',
   addFoodItemList: '/add_food_item_list',
-  getFoodItem: '/get_food_item'
+  getFoodItem: '/get_food_item',
+  smartAnswer: '/smart_answer'
 }
 
 function errorText(res) {
@@ -118,58 +119,17 @@ module.exports = {
   },
   // 入库：data 为食品条目数组，每个元素含 name / category / type / knowledge_id。
   addFoodItemList: function (data) {
-    console.log(data)
     return requestJson(ENDPOINTS.addFoodItemList, 'POST', data);
   },
   getFoodItem: function(){
     return requestJson(ENDPOINTS.getFoodItem, 'GET')
-  }
-}
-
-// 食材知识库前端接口层（Mock 实现）。
-// 后端就绪后，把 ask() 内部的 setTimeout 替换为 wx.request 即可：
-// wx.request({ url: ingredient.knowledge.askEndpoint, method: 'POST', data: { question: question } })
-// 页面只依赖 { data, error } 结构，不需要改动。
-
-const ENDPOINT_TEMPLATE = '/api/knowledge/{ingredientId}/ask';
-
-function buildAnswer(ingredient, question) {
-    const qa = (ingredient.knowledge && ingredient.knowledge.qa) || [];
-    for (let i = 0; i < qa.length; i++) {
-        const entry = qa[i];
-        for (let j = 0; j < entry.keys.length; j++) {
-            if (question.indexOf(entry.keys[j]) >= 0) return entry.answer;
-        }
+  },
+  smartAnswer: function(question, currentPage, currentId, category){
+    url = ENDPOINTS.smartAnswer + '?question=' + encodeURIComponent(question) + '&current_page=' + encodeURIComponent(currentPage)
+    if (currentPage !=='首页') {
+      url = url + '&current_id=' + currentId + '&category=' + encodeURIComponent(category)
     }
-    return '关于「' + ingredient.name + '」，目前知识库里有 ' +
-        ((ingredient.knowledge && ingredient.knowledge.docCount) || 0) +
-        ' 条资料。当前还剩 ' + ingredient.quantity + ' ' + ingredient.unit +
-        '，建议存放在' + ingredient.storage + '处。可以试试问我「怎么做才好吃」或「能保存多久」。';
-}
+    return requestJson(url, 'GET')
 
-function ask(ingredient, question) {
-    return new Promise(function (resolve) {
-        const text = String(question || '').trim();
-        if (!ingredient) {
-            resolve({ data: null, error: 'INVALID_INGREDIENT' });
-            return;
-        }
-        if (!text) {
-            resolve({ data: null, error: 'EMPTY_QUESTION' });
-            return;
-        }
-        setTimeout(function () {
-            resolve({
-                data: {
-                    answer: buildAnswer(ingredient, text),
-                    question: text,
-                    ingredientName: ingredient.name,
-                    source: 'mock',
-                    endpoint: (ingredient.knowledge && ingredient.knowledge.askEndpoint) ||
-                        ENDPOINT_TEMPLATE.replace('{ingredientId}', ingredient.id)
-                },
-                error: null
-            });
-        }, 320);
-    });
+  }
 }

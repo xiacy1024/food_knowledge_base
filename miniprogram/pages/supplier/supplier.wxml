@@ -35,7 +35,6 @@
     <view class="food-list" wx:if="{{foodItems.length > 0}}">
         <view class="card food-item" wx:for="{{foodItems}}" wx:key="index">
             <view class="food-index">第 {{index + 1}} 项</view>
-            <view class="qa-pin" data-index="{{index}}" bindtap="goQA">问问「{{item.name}}」 ›</view>
 
             <view class="field-row">
             <view class="field field-half">

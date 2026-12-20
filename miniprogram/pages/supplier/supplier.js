@@ -118,6 +118,7 @@ Page({
                     api.uploadFoodItemFile(file.path),
                     api.getFoodItemKnowledge()
                 ]).then(function (results) {
+                  console.log("aaaaaaaaaaaaaaaaaaaaaa")
                     wx.hideLoading();
                     const list = results[0];
                     const raw = Array.isArray(list) ? list : (list && Array.isArray(list.data) ? list.data : []);
@@ -131,6 +132,7 @@ Page({
                         return;
                     }
                     const items = raw.map(function (row) { return self.buildFoodItem(row, null, knowledgeList); });
+                    console.log(items)
                     self.setData({ foodItems: items });
                     wx.showToast({ title: '已识别 ' + items.length + ' 项', icon: 'success' });
                 }).catch(function (err) {
@@ -150,7 +152,8 @@ Page({
         const item = {
             name: trim(source.name),
             category: trim(source.category) || CATEGORIES[0],
-            categoryIndex: optionIndex(CATEGORIES, source.category)
+            categoryIndex: optionIndex(CATEGORIES, source.category),
+            quantity: trim(source.quantity)
         };
         const typeValue = toFoodType(source.type) || FOOD_TYPES[0];
         item.type = typeValue;

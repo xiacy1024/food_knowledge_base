@@ -10,6 +10,7 @@ import pymupdf
 
 from smart_agent.recipe_utils import recipe_info_extract
 from smart_agent.food_item_utils import extract_food_item_knowledge_info, extract_food_item_info
+from smart_agent.smart_answer import smart_answer_pipeline
 app = Flask(__name__)
 
 #@app.errorhandler(Exception)
@@ -75,14 +76,11 @@ def upload_food_item_file():
         return fail(err, 400, 400)
 
     food_item_list = extract_food_item_info(text)["items"]
-    print(food_item_list)
-    print("---------------------------------------------")
     return ok(food_item_list)
 
 @app.route('/api/get_food_item_knowledge', methods=['GET'])
 def get_food_item_knowledge():
     knowledge_id = request.args.get('knowledge_id', type=int)
-    print(knowledge_id)
     select_sql = "select * from food_item_knowledge"
     if knowledge_id:
         rows = execute_sql(select_sql + " where id = ?", (knowledge_id,))
@@ -107,13 +105,11 @@ def parse_image_file():
     if err:
         return fail(err, 400, 400)
 
-    print("aaaaa", text)
     return ok(text)
 
 @app.route('/api/extract_food_item_knowledge', methods=['POST'])
 def extract_food_item_knowledge():
     text = request.get_json(silent=True) or []
-    print(text)
     food_item_list = extract_food_item_knowledge_info(text)
     return ok(food_item_list)
 
@@ -142,3 +138,12 @@ def get_food_item():
     result = [dict(row) for row in rows]
     return ok(result)
 
+@app.route('/api/smart_answer', methods=['GET'])
+def smart_answer():
+    current_page = request.args.get('current_page', type=str)
+    current_id = request.args.get('current_id', type=int)
+    category = request.args.get('category', type=str)
+    question = request.args.get('question', type=str)
+    answer = smart_answer_pipeline(current_page, current_id, category, question)
+    print(answer)
+    return ok(answer)

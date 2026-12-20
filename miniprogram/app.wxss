@@ -55,26 +55,8 @@ button {
 }
 
 .tag-ok {
-  background: #eaf5ee;
-  color: #3b7a55;
-}
-
-.qa-pin {
-  display: inline-flex;
-  box-sizing: border-box;
-  margin-top: 20rpx;
-  padding: 12rpx 24rpx;
-  align-items: center;
-  border-radius: 999rpx;
-  background: #efe9df;
-  color: #4a443d;
-  font-size: 24rpx;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.qa-pin::after {
-  border: none;
+    background: #fff0e6;
+    color: #c65d24;
 }
 
 .primary-btn {
@@ -154,8 +136,8 @@ button {
 }
 /*var(--card-bg, #fff) */
 .tab-active {
-  border-color: var(--theme-color, #fff);
-  background: var(--theme-color, #fff);
+  border-color: #d15f24; /*var(--theme-color, #fff);*/
+  background: #d15f24; /*var(--theme-color, #fff);*/
   color: #ffffff;
   font-weight: 600;
 }

@@ -137,36 +137,6 @@
     font-size: 28rpx;
 }
 
-.role-purple .role-name,
-.role-purple .role-duty {
-    color: #7a4fb5;
-}
-
-.role-purple .role-origin {
-    background: #f3eefb;
-    color: #7a4fb5;
-}
-
-.role-orange .role-name,
-.role-orange .role-duty {
-    color: #d15f24;
-}
-
-.role-orange .role-origin {
-    background: #fff0e6;
-    color: #d15f24;
-}
-
-.role-green .role-name,
-.role-green .role-duty {
-    color: #3b7a55;
-}
-
-.role-green .role-origin {
-    background: #eaf5ee;
-    color: #3b7a55;
-}
-
 .page-head {
     display: flex;
     flex-direction: column;
@@ -203,8 +173,8 @@
 /* 菜品目录 */
 .catalog-head {
     display: flex;
-    margin-top: 36rpx;
-    margin-bottom: 18rpx;
+    margin-top: 40rpx;
+    margin-bottom: 10rpx;
     align-items: center;
     justify-content: space-between;
 }
@@ -216,32 +186,39 @@
 
 .dish-item {
     margin-bottom: 16rpx;
+    cursor: pointer;
 }
 
 .dish-top {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
 }
 
+.dish-title-group {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    align-items: baseline;
+    overflow: hidden;
+}
+
+/* 菜名：主题暖橙加粗放大 + 下划线，鲜亮且与整体配色统一 */
 .dish-name {
-    font-size: 30rpx;
-    font-weight: 600;
+    overflow: hidden;
+    color: #d15f24;
+    font-size: 40rpx;
+    font-weight: 700;
+    text-decoration: underline;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .dish-id {
+    margin-left: 12rpx;
     color: #b0a79b;
-    font-size: 20rpx;
-}
-
-.dish-tags {
-    display: flex;
-    margin-top: 14rpx;
-    flex-wrap: wrap;
-}
-
-.dish-tags .tag {
-    margin-right: 12rpx;
+    font-size: 22rpx;
+    flex-shrink: 0;
 }
 
 .dish-req {
@@ -250,17 +227,55 @@
     line-height: 1.5;
 }
 
-.detail-btn {
-    margin-top: 18rpx;
-    margin-left: 0;
-    background: #f3eefb;
-    color: #7a4fb5;
-    font-size: 24rpx;
-    font-weight: 600;
+/* 底部操作行：口味（左） + 问问知识库（右） */
+.dish-actions {
+    display: flex;
+    margin-top: 10rpx;
+    align-items: center;
 }
 
-.detail-btn::after {
-    border: none;
+/* 口味特点：灰色纯文字，无胶囊背景，完整显示不省略 */
+.dish-taste {
+    min-width: 0;
+    flex: 1;
+    color: #8b8378;
+    font-size: 26rpx;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* 问问知识库：样式参照首页入口，靠右 */
+.qa-pin-card {
+    display: inline-flex;
+    height: 56rpx;
+    margin-left: auto;
+    padding: 0 20rpx;
+    align-items: center;
+    border-radius: 999rpx;
+    background: #fff3e8;
+    color: #d98245;
+    font-size: 22rpx;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+@keyframes qa-pin-breathe {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.25);
+        opacity: 0.55;
+    }
+}
+
+.qa-pin-icon {
+    display: inline-block;
+    margin-right: 6rpx;
+    font-size: 24rpx;
+    animation: qa-pin-breathe 1.4s ease-in-out infinite;
 }
 
 .add-entry {
@@ -422,7 +437,19 @@
     line-height: 1.5;
 }
 
-/* 详情 */
+/* 详情面板：文字统一棕色系（用 .detail-sheet 限定，避免影响录入/解析面板） */
+.detail-sheet .sheet-title {
+    color: #6b4a2f;
+}
+
+.detail-sheet .sheet-close {
+    color: #9a8066;
+}
+
+.detail-sheet .qa-pin {
+    color: #8a6b4f;
+}
+
 .detail-row {
     display: flex;
     margin-top: 24rpx;
@@ -432,13 +459,13 @@
 .detail-label {
     width: 180rpx;
     flex-shrink: 0;
-    color: #8b8378;
+    color: #8a6b4f;
     font-size: 24rpx;
 }
 
 .detail-value {
     flex: 1;
-    color: #3d3a35;
+    color: #6b4a2f;
     font-size: 25rpx;
     line-height: 1.5;
 }
@@ -455,7 +482,7 @@
     padding: 20rpx;
     border-radius: 14rpx;
     background: #f7f3ec;
-    color: #3d3a35;
+    color: #6b4a2f;
     font-size: 25rpx;
     line-height: 1.7;
 }

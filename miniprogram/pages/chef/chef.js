@@ -18,7 +18,8 @@ Page({
         answer: '',
         asking: false,
         showQA: false,
-        qaContext: ''
+        qaContext: '',
+        currentId:0
     },
 
     onLoad() {
@@ -169,6 +170,11 @@ Page({
             }
             self.setData({ asking: false, answer: result.data.answer });
         });
+    },
+
+    askFood(event) {
+        const id = event.currentTarget.dataset.id || 0;
+        this.setData({ qaContext: '', showQA: true, currentId: id  });
     },
 
     goQA() {

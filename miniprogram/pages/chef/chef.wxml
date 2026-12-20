@@ -39,20 +39,19 @@
     </view>
 
     <view class="chef-list" wx:if="{{visibleItems.length > 0}}">
-        <view class="card chef-item" wx:for="{{visibleItems}}" wx:key="id">
+        <view class="card chef-item {{item.knowledge_id ? 'chef-item-clickable' : ''}}"
+              wx:for="{{visibleItems}}" wx:key="id"
+              data-knowledge-id="{{item.knowledge_id}}" bindtap="openKnowledge">
             <view class="chef-top">
-                <view class="chef-title-wrap">
-                    <text class="chef-name">{{item.name}}</text>
+                <view class="chef-title-group">
+                    <text class="chef-name {{item.knowledge_id ? 'has-kb' : 'no-kb'}}">{{item.name}}</text>
                 </view>
-                <text class="chef-qty">{{item.quantity || '—'}}</text>
             </view>
-            <view class="chef-meta">
-                <text class="chef-type">类型：{{item.item_type || '—'}}</text>
-                <button class="kb-btn {{item.knowledge_id ? 'kb-yes' : 'kb-no'}}"
-                        size="mini" data-knowledge-id="{{item.knowledge_id}}"
-                        bindtap="openKnowledge">
-                    {{item.knowledge_id ? '有知识库' : '无知识库'}}
-                </button>
+            <view class="chef-actions">
+                <text class="chef-meta-text">类型：{{item.item_type || '—'}} · 数量：{{item.quantity || '—'}}</text>
+                <view class="qa-pin qa-pin-card" wx:if="{{item.knowledge_id}}" data-id="{{item.id}}" catchtap="askFood">
+                    <text class="qa-pin-icon">❓</text>问问知识库 ›
+                </view>
             </view>
         </view>
     </view>
@@ -65,7 +64,7 @@
 
     <!-- 知识库详情（只读） -->
     <view class="modal-mask" wx:if="{{kbDetail}}" bindtap="closeKnowledgeDetail">
-        <view class="editor-sheet" catchtap="noop">
+        <view class="editor-sheet detail-sheet" catchtap="noop">
             <view class="sheet-head">
                 <text class="sheet-title">{{kbDetail.name}}</text>
                 <text class="sheet-close" catchtap="closeKnowledgeDetail">×</text>
@@ -95,7 +94,6 @@
                     <text class="detail-label">推荐做法</text>
                     <text class="detail-long">{{kbDetail.recommended_recipe || '—'}}</text>
                 </view>
-                <view class="qa-pin" catchtap="goQA">问问「{{kbDetail.name}}」 ›</view>
             </scroll-view>
         </view>
     </view>
@@ -126,5 +124,5 @@
         </view>
     </view>
 
-    <qa-sheet show="{{showQA}}" context="{{qaContext}}" bind:close="closeQA" />
+    <qa-sheet show="{{showQA}}" page="食材页" context="{{qaContext}}" currentId="{{currentId}}" currentFoodCategory="{{activeCategory}}" bind:close="closeQA" />
 </view>

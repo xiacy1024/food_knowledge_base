@@ -23,10 +23,10 @@ json格式
 输入: {'current_page'：食材页，'current_id'：20，'question'：这个五花肉可以做红烧肉吗？}
 输出: {'food_type': '猪肉', 'ingredient': '20', 'recipe': 'all', 'ingredient_detail': 1, 'match': 1 }
 
-输入: {'current_page'：菜品页，'current_id'：50，'question'：现有的食材可以做红烧羊肉吗？}
+输入: {'current_page'：菜谱页，'current_id'：50，'question'：现有的食材可以做红烧羊肉吗？}
 输出: {'food_type': '羊肉', 'ingredient': 'all', 'recipe': '50', 'ingredient_detail': 1, 'match': 1 }
 
-输入：{'current_page'：菜品页，'current_id'：40，'current_food_type'：鸭肉，'question'：现有的食材能够做这个菜吗？}
+输入：{'current_page'：菜谱页，'current_id'：40，'current_food_type'：鸭肉，'question'：现有的食材能够做这个菜吗？}
 输出：{'food_type': '鸭肉', 'ingredient': 'all', 'recipe': '40', 'ingredient_detail': 1, 'match': 1}
 
 输入：{'current_page'：首页，'question'：今天有哪些食材？}

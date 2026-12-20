@@ -55,5 +55,5 @@
 
     <view class="qa-pin qa-pin-header" bindtap="goQA"><text class="qa-pin-icon">❓</text>问问知识库 ›</view>
 
-    <qa-sheet show="{{showQA}}" bind:close="closeQA" />
+    <qa-sheet show="{{showQA}}" page="首页" bind:close="closeQA" />
 </view>

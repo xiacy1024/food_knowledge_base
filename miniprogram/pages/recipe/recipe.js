@@ -30,7 +30,8 @@ Page({
         detail: null,
         saving: false,
         showQA: false,
-        qaContext: ''
+        qaContext: '',
+        currentId: 0
     },
 
     onLoad() {
@@ -145,6 +146,12 @@ Page({
     goQA() {
         const dish = this.data.detail;
         this.setData({ qaContext: (dish && dish.name) || '', showQA: true });
+    },
+
+    // 卡片上的「问问知识库」入口：与首页一致，打开通用知识库弹窗
+    askDish(e) {
+        var ds = e.currentTarget.dataset;
+        this.setData({ qaContext: '', showQA: true, currentId: ds.id });
     },
 
     closeQA() {
