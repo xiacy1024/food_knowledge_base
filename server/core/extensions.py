@@ -47,6 +47,16 @@ def add_recipe():
     result = insert_data_by_sql(insert_sql, params)
     return ok(result)
 
+def _parse_text_for_llm(text):
+    """图片会返回 OCR 行列表，转为纯文本供菜谱/食品条目提取使用。"""
+    if isinstance(text, list):
+        return "\n".join(
+            str(item.get("text", "")) if isinstance(item, dict) else str(item)
+            for item in text
+        )
+    return text or ""
+
+
 @app.route('/api/upload_recipe_file', methods=['POST'])
 def upload_recipe_file():
     f = request.files.get("file")
@@ -55,6 +65,7 @@ def upload_recipe_file():
     err, text = parse_file(f)
     if err:
         return fail(err, 400, 400)
+    text = _parse_text_for_llm(text)
 
     recipe_name, category_name, main_ingredient_requirement, ingredient_all,\
         cooking_main_method, cooking_steps, cooking_time, precaution, taste = recipe_info_extract(name, category, text)
@@ -74,6 +85,7 @@ def upload_food_item_file():
     err, text = parse_file(f)
     if err:
         return fail(err, 400, 400)
+    text = _parse_text_for_llm(text)
 
     food_item_list = extract_food_item_info(text)["items"]
     return ok(food_item_list)

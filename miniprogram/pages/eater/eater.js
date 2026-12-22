@@ -89,17 +89,4 @@ Page({
         });
     },
 
-    resetDemo() {
-        const self = this;
-        wx.showModal({
-            title: '恢复演示数据？',
-            content: '当前库存会被初始的 8 项 Mock 食材覆盖。',
-            success(res) {
-                if (!res.confirm) return;
-                store.resetDemo();
-                self.refresh();
-                wx.showToast({ title: '已恢复演示数据', icon: 'success' });
-            }
-        });
-    }
 });

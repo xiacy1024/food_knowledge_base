@@ -45,7 +45,7 @@ def extract_food_item():
 
     engine = RapidOCR()
 
-    food_item_knowledge_dic = {"羊肉": {"羊肉片": 3}, "猪肉": {"猪腿肉": 3}}
+    food_item_knowledge_dic = {"鸡肉": {"崇明童子鸡": 4, "老母鸡": 3, "鸡腿块": 4}, "羊肉": {"羊肉片": 3}, "猪肉": {"猪腿肉": 3}}
     # {"鸡肉": {"崇明童子鸡": 4, "老母鸡": 3, "鸡腿块": 4}, "羊肉": {"羊肉片": 3}, "猪肉": {"猪腿肉": 3}}
     for category_name in food_item_knowledge_dic.keys():
         food_item_dic = food_item_knowledge_dic[category_name]
@@ -54,6 +54,7 @@ def extract_food_item():
             lines_all = []
             for idx in range(1, 1 + food_file_cnt):
                 file_name = get_abs_path("data/food_item/%s/%s/%d.jpg" % (category_name, food_item_name, idx))
+                print(file_name)
                 img = cv2.imdecode(np.fromfile(file_name, dtype=np.uint8), cv2.IMREAD_COLOR)
                 out, _ = engine(img)
 

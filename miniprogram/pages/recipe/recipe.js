@@ -40,6 +40,14 @@ Page({
 
     onShow() {
         this.refresh();
+        const self = this;
+        if (this._localFileToken) {
+            const token = this._localFileToken;
+            this._localFileToken = null;
+            api.waitLocalFiles(token, function (picked) {
+                self.handlePickedFiles(picked.files);
+            });
+        }
     },
 
     refresh() {
@@ -78,38 +86,47 @@ Page({
 
     chooseFile() {
         const self = this;
-        const { name, category } = this.data.form; 
-        wx.chooseMessageFile({
+        api.chooseFiles({
             count: 1,
-            type: 'file',
-            extension: ['txt', 'pdf', 'docx'],
-            success(res) {
-                const file = res.tempFiles[0];
-                api.uploadRecipeFile(file.path, {name, category}).then(function(data) {
-                  wx.hideLoading();
-                  if (!data) {
-                    wx.showToast({ title: '未解析到内容', icon: 'none' });
-                    return;
-                    }
-            
-                const formFields = ["main_ingredient_requirement", "ingredient_all", "cooking_main_method", "cooking_steps", "cooking_time", "precaution", "taste"];
-                const nextForm = Object.assign({}, self.data.form);
-                formFields.forEach(k => {
-                    console.log(k, data[k])
-                    if (data[k] !== undefined && data[k] !== null && data[k] !== '') {
-                        nextForm[k] = data[k];
-                    }
-                });
-                self.setData({ form: nextForm });
-                wx.showToast({ title: '解析完成，请确认', icon: 'success' });;
-              }).catch(function () {
-                  wx.hideLoading();
-                  wx.showToast({ title: '文件解析失败', icon: 'none' });
-              });
-            },
-            fail() {
-                wx.showToast({ title: '未选择文件', icon: 'none' });
+            extension: ['txt', 'pdf', 'docx', 'jpg', 'jpeg', 'png']
+        }).then(function (res) {
+            if (res.h5) {
+                // 走 H5 从手机文件系统选文件，结果在 onShow 里取
+                self._localFileToken = res.token;
+                return;
             }
+            self.handlePickedFiles(res);
+        }).catch(function (err) {
+            if (err && err.cancel) return;
+            wx.showToast({ title: '选择文件失败', icon: 'none' });
+        });
+    },
+
+    handlePickedFiles(files) {
+        const self = this;
+        const file = files && files[0];
+        if (!file) return;
+        const { name, category } = this.data.form;
+        wx.showLoading({ title: '正在解析…' });
+        api.uploadRecipeFile(file.path, { name, category }).then(function (data) {
+            wx.hideLoading();
+            if (!data) {
+                wx.showToast({ title: '未解析到内容', icon: 'none' });
+                return;
+            }
+            const formFields = ["main_ingredient_requirement", "ingredient_all", "cooking_main_method", "cooking_steps", "cooking_time", "precaution", "taste"];
+            const nextForm = Object.assign({}, self.data.form);
+            formFields.forEach(k => {
+                console.log(k, data[k]);
+                if (data[k] !== undefined && data[k] !== null && data[k] !== '') {
+                    nextForm[k] = data[k];
+                }
+            });
+            self.setData({ form: nextForm });
+            wx.showToast({ title: '解析完成，请确认', icon: 'success' });
+        }).catch(function () {
+            wx.hideLoading();
+            wx.showToast({ title: '文件解析失败', icon: 'none' });
         });
     },
 

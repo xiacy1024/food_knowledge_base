@@ -7,6 +7,9 @@ import numpy as np
 from rapidocr_onnxruntime import RapidOCR
 engine = RapidOCR()
 
+import docx
+import pymupdf
+
 def parse_file(f):
     if not f:
         return "没有收到文件", ""

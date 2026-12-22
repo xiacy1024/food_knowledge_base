@@ -38,8 +38,6 @@
         <text class="empty-desc">让补给官补货，或恢复演示数据继续体验。</text>
     </view>
 
-    <button class="ghost-btn reset-btn" bindtap="resetDemo">恢复演示数据</button>
-
     <view class="modal-mask" wx:if="{{showEdit}}" bindtap="closeEdit">
         <view class="edit-sheet" catchtap="noop">
             <view class="sheet-head">

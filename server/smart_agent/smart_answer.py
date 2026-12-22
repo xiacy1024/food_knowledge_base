@@ -60,6 +60,8 @@ def intent_node(state: AgentState) -> dict:
     ]
 
     result = intent_structured_llm.invoke(messages).model_dump()
+    print("intent------------------------------------")
+    print(result)
     return result
 
 def vanna_query_node(state: AgentState):

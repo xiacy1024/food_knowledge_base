@@ -1,4 +1,4 @@
-// 食材本地数据层：当前使用 Mock 数据 + 本地缓存。
+
 // 后端接入时只需把这里的方法替换为接口请求，页面无需改动。
 
 const STORAGE_KEY = 'family_food_ingredients_v1';
@@ -153,7 +153,6 @@ function readState() {
             return stored;
         }
     } catch (error) {
-        // 缓存不可用时退回 Mock 数据
     }
     const initial = { version: STATE_VERSION, items: clone(SEED_ITEMS) };
     writeState(initial);
@@ -321,12 +320,6 @@ function remove(id) {
     return error ? { data: null, error: error } : { data: decorate(target), error: null };
 }
 
-function resetDemo() {
-    const state = { version: STATE_VERSION, items: clone(SEED_ITEMS) };
-    const error = writeState(state);
-    return error ? { data: [], error: error } : { data: state.items.map(decorate), error: null };
-}
-
 module.exports = {
     STORAGE_KEY: STORAGE_KEY,
     UNITS: UNITS,
@@ -337,6 +330,5 @@ module.exports = {
     create: create,
     createBatch: createBatch,
     update: update,
-    remove: remove,
-    resetDemo: resetDemo
+    remove: remove
 };

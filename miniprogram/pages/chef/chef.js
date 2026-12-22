@@ -1,4 +1,3 @@
-const store = require('../../utils/ingredient-store');
 const api = require('../../utils/api');
 const { CATEGORIES, FOOD_TYPES } = require('../../utils/utils');
 
@@ -72,12 +71,6 @@ Page({
         this.setData({ visibleItems: items });
     },
 
-    /*
-    refresh() {
-      const result = menuStore.listByCategory(this.data.activeCategory);
-      this.setData({ dishes: result.data || [] });
-  },*/
-
   switchCategory(event) {
       this.setData({ activeCategory: event.currentTarget.dataset.category }, this.applyFilter);
   },
@@ -124,21 +117,6 @@ Page({
   closeKnowledgeDetail() {
       this.setData({ kbDetail: null });
   },
-
-    openAsk(event) {
-        const result = store.get(event.currentTarget.dataset.id);
-        if (result.error) {
-            wx.showToast({ title: '食材不存在', icon: 'none' });
-            return;
-        }
-        this.setData({
-            selected: result.data,
-            showModal: true,
-            question: '',
-            answer: '',
-            asking: false
-        });
-    },
 
     closeAsk() {
         this.setData({ showModal: false, asking: false });

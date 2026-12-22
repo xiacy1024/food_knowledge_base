@@ -35,7 +35,6 @@
 
     <view class="summary-bar">
         <text class="summary-text">可用食材 {{visibleItems.length}} 种</text>
-        <text class="summary-note">知识库来自 Mock 接口</text>
     </view>
 
     <view class="chef-list" wx:if="{{visibleItems.length > 0}}">
@@ -117,7 +116,6 @@
             <view class="answer-card" wx:if="{{answer}}">
                 <view class="answer-head">
                     <text class="answer-label">知识库回答</text>
-                    <text class="tiny">Mock 返回</text>
                 </view>
                 <text class="answer-text">{{answer}}</text>
             </view>

@@ -79,6 +79,22 @@ Page({
         qaContext: ''
     },
 
+    onShow() {
+        const self = this;
+        if (!this._localFileToken) return;
+        const token = this._localFileToken;
+        const kind = this._localFileKind;
+        this._localFileToken = null;
+        this._localFileKind = null;
+        api.waitLocalFiles(token, function (picked) {
+            if (kind === 'knowledge') {
+                self.handlePickedKnowledgeFiles(picked.files);
+            } else {
+                self.handlePickedFoodFiles(picked.files);
+            }
+        });
+    },
+
     noop() {},
 
     // ---------- 知识库列表 ----------
@@ -107,43 +123,50 @@ Page({
     // ---------- 食品清单 ----------
     chooseFoodFile() {
         const self = this;
-        wx.chooseMessageFile({
+        api.chooseFiles({
             count: 1,
-            type: 'file',
-            extension: ['txt', 'pdf', 'docx', 'jpg', 'jpeg', 'png'],
-            success(res) {
-                const file = res.tempFiles[0];
-                wx.showLoading({ title: '正在解析…' });
-                Promise.all([
-                    api.uploadFoodItemFile(file.path),
-                    api.getFoodItemKnowledge()
-                ]).then(function (results) {
-                  console.log("aaaaaaaaaaaaaaaaaaaaaa")
-                    wx.hideLoading();
-                    const list = results[0];
-                    const raw = Array.isArray(list) ? list : (list && Array.isArray(list.data) ? list.data : []);
-                    const kbRaw = results[1];
-                    const kbList = Array.isArray(kbRaw) ? kbRaw : (kbRaw && Array.isArray(kbRaw.data) ? kbRaw.data : []);
-                    const knowledgeList = (kbList || []).map(normalizeKnowledge);
-                    self.setData({ knowledgeList: knowledgeList });
-                    if (!raw || !raw.length) {
-                        self.setData({ foodItems: [] });
-                        wx.showToast({ title: '未识别到食品', icon: 'none' });
-                        return;
-                    }
-                    const items = raw.map(function (row) { return self.buildFoodItem(row, null, knowledgeList); });
-                    console.log(items)
-                    self.setData({ foodItems: items });
-                    wx.showToast({ title: '已识别 ' + items.length + ' 项', icon: 'success' });
-                }).catch(function (err) {
-                    wx.hideLoading();
-                    console.error('[supplier] 清单解析失败', err);
-                    wx.showToast({ title: '清单解析失败', icon: 'none' });
-                });
-            },
-            fail() {
-                wx.showToast({ title: '未选择文件', icon: 'none' });
+            extension: ['txt', 'pdf', 'docx', 'jpg', 'jpeg', 'png']
+        }).then(function (res) {
+            if (res.h5) {
+                self._localFileToken = res.token;
+                self._localFileKind = 'food';
+                return;
             }
+            self.handlePickedFoodFiles(res);
+        }).catch(function (err) {
+            if (err && err.cancel) return;
+            wx.showToast({ title: '选择文件失败', icon: 'none' });
+        });
+    },
+
+    handlePickedFoodFiles(files) {
+        const self = this;
+        const file = files && files[0];
+        if (!file) return;
+        wx.showLoading({ title: '正在解析…' });
+        Promise.all([
+            api.uploadFoodItemFile(file.path),
+            api.getFoodItemKnowledge()
+        ]).then(function (results) {
+            wx.hideLoading();
+            const list = results[0];
+            const raw = Array.isArray(list) ? list : (list && Array.isArray(list.data) ? list.data : []);
+            const kbRaw = results[1];
+            const kbList = Array.isArray(kbRaw) ? kbRaw : (kbRaw && Array.isArray(kbRaw.data) ? kbRaw.data : []);
+            const knowledgeList = (kbList || []).map(normalizeKnowledge);
+            self.setData({ knowledgeList: knowledgeList });
+            if (!raw || !raw.length) {
+                self.setData({ foodItems: [] });
+                wx.showToast({ title: '未识别到食品', icon: 'none' });
+                return;
+            }
+            const items = raw.map(function (row) { return self.buildFoodItem(row, null, knowledgeList); });
+            self.setData({ foodItems: items });
+            wx.showToast({ title: '已识别 ' + items.length + ' 项', icon: 'success' });
+        }).catch(function (err) {
+            wx.hideLoading();
+            console.error('[supplier] 清单解析失败', err);
+            wx.showToast({ title: '清单解析失败', icon: 'none' });
         });
     },
 
@@ -303,22 +326,29 @@ Page({
     // 多次选择，先累积到待上传列表，不立即调用上传
     chooseKnowledgeFiles() {
         const self = this;
-        wx.chooseMessageFile({
+        api.chooseFiles({
             count: 9,
-            type: 'file',
-            extension: ['txt', 'pdf', 'docx', 'jpg', 'jpeg', 'png'],
-            success(res) {
-                const picked = (res.tempFiles || []).map(function (file) {
-                    return { path: file.path, name: file.name || '未命名文件' };
-                });
-                if (!picked.length) return;
-                self.setData({ kbFiles: self.data.kbFiles.concat(picked) });
-                wx.showToast({ title: '已添加 ' + picked.length + ' 个文件', icon: 'none' });
-            },
-            fail() {
-                wx.showToast({ title: '未选择文件', icon: 'none' });
+            extension: ['txt', 'pdf', 'docx', 'jpg', 'jpeg', 'png']
+        }).then(function (res) {
+            if (res.h5) {
+                self._localFileToken = res.token;
+                self._localFileKind = 'knowledge';
+                return;
             }
+            self.handlePickedKnowledgeFiles(res);
+        }).catch(function (err) {
+            if (err && err.cancel) return;
+            wx.showToast({ title: '选择文件失败', icon: 'none' });
         });
+    },
+
+    handlePickedKnowledgeFiles(files) {
+        const picked = (files || []).map(function (file) {
+            return { path: file.path, name: file.name || '未命名文件' };
+        });
+        if (!picked.length) return;
+        this.setData({ kbFiles: this.data.kbFiles.concat(picked) });
+        wx.showToast({ title: '已添加 ' + picked.length + ' 个文件', icon: 'none' });
     },
 
     removeKbFile(event) {
